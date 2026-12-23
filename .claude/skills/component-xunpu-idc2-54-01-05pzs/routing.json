@@ -20,7 +20,7 @@
       },
       "positive": [
         "check IDC2.54-01-05PZS pinout",
-        "shrouded Eurorack 10-pin power header IDC2.54-01-05PZS",
+        "review the shrouded Eurorack 10-pin power header IDC2.54-01-05PZS",
         "audit C7501626"
       ],
       "negative": [

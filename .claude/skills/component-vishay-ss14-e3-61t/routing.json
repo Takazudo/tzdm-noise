@@ -20,7 +20,7 @@
       },
       "positive": [
         "check SS14-E3/61T pinout",
-        "supply polarity Schottky diode SS14-E3/61T",
+        "review the supply polarity Schottky diode SS14-E3/61T",
         "audit C47460"
       ],
       "negative": [

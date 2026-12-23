@@ -20,7 +20,7 @@
       },
       "positive": [
         "check DS1001-01-08BT1NSF6X-JKB pinout",
-        "DIP-8 machined-pin socket DS1001-01-08BT1NSF6X-JKB",
+        "review the DIP-8 machined-pin socket DS1001-01-08BT1NSF6X-JKB",
         "audit C72129"
       ],
       "negative": [

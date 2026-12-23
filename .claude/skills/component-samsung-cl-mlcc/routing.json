@@ -20,7 +20,7 @@
       },
       "positive": [
         "check CL10C102JB8NNNC pinout",
-        "1 nF C0G capacitor CL10C102JB8NNNC",
+        "review the 1 nF C0G capacitor CL10C102JB8NNNC",
         "audit C163508"
       ],
       "negative": [
@@ -46,7 +46,7 @@
       },
       "positive": [
         "check CL10A105KB8NNNC pinout",
-        "1 uF X5R capacitor CL10A105KB8NNNC",
+        "review the 1 uF X5R capacitor CL10A105KB8NNNC",
         "audit C15849"
       ],
       "negative": [
@@ -72,7 +72,7 @@
       },
       "positive": [
         "check CL31A106KBHNNNE pinout",
-        "10 uF X5R capacitor CL31A106KBHNNNE",
+        "review the 10 uF X5R capacitor CL31A106KBHNNNE",
         "audit C13585"
       ],
       "negative": [

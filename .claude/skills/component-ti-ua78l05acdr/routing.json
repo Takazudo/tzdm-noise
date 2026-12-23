@@ -20,7 +20,7 @@
       },
       "positive": [
         "check UA78L05ACDR pinout",
-        "positive 5 V regulator UA78L05ACDR",
+        "review the positive 5 V regulator UA78L05ACDR",
         "audit C87360"
       ],
       "negative": [

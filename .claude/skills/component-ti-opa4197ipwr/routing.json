@@ -20,7 +20,7 @@
       },
       "positive": [
         "check OPA4197IPWR pinout",
-        "quad output amplifier OPA4197IPWR",
+        "review the quad output amplifier OPA4197IPWR",
         "audit C2057327"
       ],
       "negative": [

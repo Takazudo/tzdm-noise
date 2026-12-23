@@ -18,7 +18,7 @@
       },
       "positive": [
         "check WQP518MA pinout",
-        "3.5 mm panel jack WQP518MA"
+        "review the 3.5 mm panel jack WQP518MA"
       ],
       "negative": [
         "check unrelated part ZZ9999 pinout"

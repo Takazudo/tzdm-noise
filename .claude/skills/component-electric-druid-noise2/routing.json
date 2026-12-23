@@ -18,7 +18,7 @@
       },
       "positive": [
         "check NOISE2 pinout",
-        "white and pink noise generator NOISE2"
+        "review the white and pink noise generator NOISE2"
       ],
       "negative": [
         "check unrelated part ZZ9999 pinout"

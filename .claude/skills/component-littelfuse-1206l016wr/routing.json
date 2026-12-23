@@ -20,7 +20,7 @@
       },
       "positive": [
         "check 1206L016WR pinout",
-        "supply resettable fuse 1206L016WR",
+        "review the supply resettable fuse 1206L016WR",
         "audit C151161"
       ],
       "negative": [

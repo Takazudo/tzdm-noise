@@ -20,7 +20,7 @@
       },
       "positive": [
         "check PZ254V-12-10P pinout",
-        "unshrouded Eurorack 10-pin power header PZ254V-12-10P",
+        "review the unshrouded Eurorack 10-pin power header PZ254V-12-10P",
         "audit C492422"
       ],
       "negative": [

@@ -20,7 +20,7 @@
       },
       "positive": [
         "check GRM1885C1H103JA01D pinout",
-        "10 nF C0G capacitor GRM1885C1H103JA01D",
+        "review the 10 nF C0G capacitor GRM1885C1H103JA01D",
         "audit C85973"
       ],
       "negative": [
