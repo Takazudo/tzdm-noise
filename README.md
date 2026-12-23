@@ -1,5 +1,7 @@
 # tzdm-noise
 
+**Look at [tzdm-central](https://github.com/Takazudo/tzdm-central#readme) first.** It has the index of all tzdm modules, the shared parts and circuits, the common dimensions and rules, and the combined holds. This repository holds only what belongs to tzdm-noise.
+
 Four-colour noise source for Takazudo Modular (tzdm), in two variants with the same circuit:
 
 | Variant | Format | Function |
