@@ -10,8 +10,16 @@
       "reason": "Jack and parts layout of tzdm-noise-1u: copied from hardware/tzdm-noise-1u/cad/drawings/tzdm-noise-1u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
     },
     {
+      "path": "img/tzdm-noise-1u/panel.svg",
+      "reason": "Front panel of tzdm-noise-1u: copied from hardware/tzdm-noise-1u/cad/drawings/panel-front.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
       "path": "img/tzdm-noise-3u/layout.svg",
       "reason": "Jack and parts layout of tzdm-noise-3u: copied from hardware/tzdm-noise-3u/cad/drawings/tzdm-noise-3u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
+      "path": "img/tzdm-noise-3u/panel.svg",
+      "reason": "Front panel of tzdm-noise-3u: copied from hardware/tzdm-noise-3u/cad/drawings/panel-front.svg by doc/viewer/build.mjs and checked by verification/publication.py."
     },
     {
       "path": "viewer/tzdm-noise-1u/tzdm-noise-1u-assembly.glb",

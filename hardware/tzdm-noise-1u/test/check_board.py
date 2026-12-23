@@ -23,7 +23,7 @@ import exports as X  # noqa: E402
 import layout as L  # noqa: E402
 import verify  # noqa: E402
 
-SOURCES = {'layout.py', 'tracks.py', 'build.py', 'width_study.py', 'fp-lib-table', 'sym-lib-table'}
+SOURCES = {'layout.py', 'panel.py', 'tracks.py', 'build.py', 'width_study.py', 'fp-lib-table', 'sym-lib-table'}
 
 MIN_POUR = {'F.Cu': 600, 'B.Cu': 300}  # mm2 of 864; the front is the ground plane, so few tracks may cut it
 
