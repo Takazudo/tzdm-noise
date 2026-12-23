@@ -31,12 +31,12 @@ BODY_TOL = G.P['tolerance']
 EDGE_TOL = 0.10         # JLCPCB regular routing +/-0.2 on a dimension, so 0.1 per edge; also assumed for the panel
 BORE_TOL = 0.10         # trial, as on tzdm-ao
 SHIFT = (L.JACK_BORE_D - G.P['thread_d'] + BORE_TOL + BODY_TOL) / 2  # farthest the threads can move in the bores
-FIX_PLAY = (L.FIX_D - 3.0) / 2  # M3 screw, trial: the panel can sit this far off the rail centre
+FIX_PLAY = (L.FIX_D - 3.0) / 2  # M3 screw, trial: the panel can sit this far off the rail centre. Sideways it is lined up by hand to the same 0.1
 SCREW_HEAD_D = 5.5      # trial
 PLUG_D, WIDE_PLUG_D = 8.0, 10.0  # trial
 SWEEP = 0.6             # trial allowance on plug diameters and positions, as on tzdm-ao
 NUT_TOL = 0.10          # trial
-PANELS = {'1.6 mm FR-4': (1.6, 0.16), '2.0 mm aluminium': (2.0, 0.10)}  # aluminium tolerance is a trial
+PANELS = {'2.0 mm aluminium': (2.0, 0.10)}  # aluminium tolerance is a trial
 BOARD_T_TOL = 0.16
 SOCKET_TOL = 0.15       # Wurth drawing, on length and width
 INSULATOR_TOL = 0.15    # trial: the XFCN drawing gives no tolerance on the 5.0 width
@@ -70,7 +70,7 @@ def read() -> dict:
                 parts[field['Reference']] = dict(ref=field['Reference'], mpn=field['MPN'], footprint=fp[1].split(':')[1],
                                                  x=x, y=y, rot=rot, rear=child(fp, 'layer')[1] == 'B.Cu')
             else:
-                holes[field['Reference']] = (x, y, float(child(children(fp, 'pad')[0], 'drill')[1]))
+                holes[field['Reference']] = (x, y, *map(float, drill[2:4] if (drill := child(children(fp, 'pad')[0], 'drill'))[1] == 'oval' else drill[1:2]))
     return dict(parts=parts, holes=holes, board=outline(board), panel=outline(panel),
                 board_t=float(child(child(board, 'general'), 'thickness')[1]), panels=copy.deepcopy(PANELS))
 
@@ -98,7 +98,7 @@ def evaluate(d: dict) -> list[tuple]:
     add = lambda key, text, nominal, loss, limit: rows.append((key, text, nominal, nominal - loss, limit))
     parts, holes = d['parts'], d['holes']
     jacks = {r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'WQP518MA'}
-    fixing = [f'H{i}' for i in range(1, 5)]
+    fixing = [f'H{i}' for i in range(1, 3)]
     if set(parts) != set(spec.placed(L.VARIANT)) or set(holes) != {*fixing, *(f'B_{r}' for r in jacks)}:
         raise SystemExit(f'unexpected parts {sorted(parts)} or holes {sorted(holes)}')
     pw, ph = d['panel'][2] - d['panel'][0], d['panel'][3] - d['panel'][1]
@@ -111,9 +111,12 @@ def evaluate(d: dict) -> list[tuple]:
     screws = [('circle', *holes[h][:2], SCREW_HEAD_D) for h in fixing]
 
     add('panel size', f'Panel is {L.PANEL_W:.2f} x {L.PANEL_H:.2f}', -max(abs(pw - L.PANEL_W), abs(ph - L.PANEL_H)), 0, 0)
-    off = max(max(abs((x - L.FIX_X0) / L.HP - round((x - L.FIX_X0) / L.HP)) * L.HP, abs(y - want), abs(dia - L.FIX_D))
-              for (x, y, dia), (_, want) in zip((holes[h] for h in fixing), L.FIX))
-    add('fixing holes', 'Fixing holes on the 7.5 + 5.08 n grid, 3.0 from the edges', -off, 0, 0)
+    slots = [holes['H1'], holes['H2']]
+    off = max(abs(a - b) for slot, want in zip(slots, L.FIX) for a, b in zip(slot, (*want, L.FIX_L, L.FIX_D)))
+    add('screw slots', f'Screw slots {L.FIX_L} x {L.FIX_D}, top right and bottom left, 3.505 from the side and 3.0 from the edge', -off, 0, -0.01)
+    add('slot to side', 'Panel material beside a screw slot, at its round end', min(min(x, L.PANEL_W - x) - length / 2 for x, _, length, _ in slots), EDGE_TOL + BORE_TOL / 2, 0.5)
+    add('slot on strip', 'Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side)',
+        min((length - 3.0) / 2 - min(abs(x - 2.42 - L.HP * n) for n in range(20)) for x, _, length, _ in slots), 0, 0)
     add('bore axis', 'Panel bore to jack axis offset, limit 0.05', -max(math.dist(holes[f'B_{r}'][:2], j[:2]) for r, j in jacks.items()), 0, -0.05)
     add('bore play', 'Radial play of the thread in its bore', min((holes[f'B_{r}'][2] - G.P['thread_d']) / 2 for r in jacks),
         (BORE_TOL + BODY_TOL) / 2, 0)
@@ -256,7 +259,9 @@ def mutations(d):
     drill = lambda **kw: change(d, holes={**holes, **kw})
     bx, by, bd = holes['B_J1']
     yield 'panel 0.5 too wide', 'panel size', change(d, panel=(0.0, 0.0, L.PANEL_W + 0.5, L.PANEL_H))
-    yield 'fixing hole off the grid', 'fixing holes', drill(H1=(holes['H1'][0] + 0.5, *holes['H1'][1:]))
+    yield 'slot shifted 0.5', 'screw slots', drill(H1=(holes['H1'][0] - 0.5, *holes['H1'][1:]))
+    yield 'slot 0.2 nearer to the side', 'slot to side', drill(H2=(holes['H2'][0] - 0.2, *holes['H2'][1:]))
+    yield 'slot between two screws', 'slot on strip', drill(H1=(holes['H1'][0] - 2.4, *holes['H1'][1:]))
     yield 'bore shifted 0.2', 'bore axis', drill(B_J1=(bx + 0.2, by, bd))
     yield 'bore too small', 'bore play', drill(B_J1=(bx, by, 6.2))
     yield 'J3 raised 0.8', 'body to body', move('J3', dy=-0.8)
@@ -272,7 +277,7 @@ def mutations(d):
     yield 'J1 raised 0.6', 'body to rail', move('J1', dy=-0.6)
     yield 'J3 raised 1.6', 'nuts', move('J3', dy=-1.6)
     yield 'J3 raised 1.5', 'plugs', move('J3', dy=-1.5)
-    yield 'fixing hole 7.0 lower', 'screw to plug', drill(H1=(holes['H1'][0], holes['H1'][1] + 7.0, L.FIX_D))
+    yield 'slot 9.0 higher', 'screw to plug', drill(H2=(9.0, holes['H2'][1] - 9.0, L.FIX_L, L.FIX_D))
     yield 'J1 moved 7.2 outward', 'plug to face', move('J1', dx=-7.2)
     yield 'header moved 0.2 toward the jacks', 'header copper to body', move('P1', dx=0.2)
     yield 'header moved 0.7 outward', 'header copper to edge', move('P1', dx=-0.7)
@@ -299,9 +304,7 @@ def mutations(d):
     yield 'C15 moved 3.0 away', 'decoupling', move('C15', dx=-3.0)
     yield 'C13 moved beside the chip', 'summing nodes', move('C13', dx=16.0)
     yield 'R14 lowered 3.0', 'output resistors', move('R14', dy=3.0)
-    yield 'panel 3.0 thick', 'thread 1.6 mm FR-4', change(d, panels={**d['panels'], '1.6 mm FR-4': (3.0, 0.3)})
     yield 'panel 3.0 thick', 'thread 2.0 mm aluminium', change(d, panels={**d['panels'], '2.0 mm aluminium': (3.0, 0.1)})
-    yield 'panel 0.8 thick', 'collar 1.6 mm FR-4', change(d, panels={**d['panels'], '1.6 mm FR-4': (0.8, 0.1)})
     yield 'panel 0.8 thick', 'collar 2.0 mm aluminium', change(d, panels={**d['panels'], '2.0 mm aluminium': (0.8, 0.1)})
     yield 'board 3.0 thick', 'terminals', change(d, board_t=3.0)
 

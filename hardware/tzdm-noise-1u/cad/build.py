@@ -16,11 +16,13 @@ import pcbnew
 sys.dont_write_bytecode = True
 CAD = Path(__file__).resolve().parent
 ROOT = CAD.parents[2]
-sys.path[:0] = [str(CAD), str(ROOT / 'hardware/shared/gen')]
+sys.path[:0] = [str(CAD), str(ROOT / 'hardware/shared/gen'), str(ROOT / 'hardware/shared/panel')]
 import board_tools as T  # noqa: E402
 import exports as X  # noqa: E402
 import layout as L  # noqa: E402
 import model_geometry as G  # noqa: E402
+import panel_art as A  # noqa: E402
+from panel import PANEL as FACE  # noqa: E402
 
 BOARD, PANEL = CAD / f'{L.VARIANT}.kicad_pcb', CAD / f'{L.VARIANT}-panel.kicad_pcb'
 
@@ -45,10 +47,13 @@ def board() -> None:
 
 
 def panel() -> None:
+    if faults := A.check(FACE):
+        raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     b = T.new_board(L.PANEL_T, f'{L.VARIANT} panel', L.REVISION)
     T.outline(b, 0, 0, L.PANEL_W, L.PANEL_H)
     for i, (x, y) in enumerate(L.FIX, 1):
-        T.npth(b, f'H{i}', x, y, L.FIX_D, 'fixing')
+        A.slot_on(b, f'H{i}', x, y, L.FIX_L, L.FIX_D)
+    A.print_on(b, FACE)
     for ref, (x, y, _) in L.JACKS.items():
         T.npth(b, f'B_{ref}', x, y, L.JACK_BORE_D, ref)
     T.panel_project(PANEL.with_suffix('.kicad_pro'))
@@ -60,18 +65,19 @@ def panel_drawing(out: Path, scale=10) -> None:
     n = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.')
     ox, oy, w, h = 24.0, 10.0, L.PANEL_W, L.PANEL_H
     items = [f'<rect x="{n(ox)}" y="{n(oy)}" width="{n(w)}" height="{n(h)}"/>']
-    holes = [('fixing', x, y, L.FIX_D) for x, y in L.FIX] + [(r, x, y, L.JACK_BORE_D) for r, (x, y, _) in L.JACKS.items()]
+    holes = [('slot', x, y, L.FIX_D) for x, y in L.FIX] + [(r, x, y, L.JACK_BORE_D) for r, (x, y, _) in L.JACKS.items()]
     for name, x, y, d in holes:
-        items += [f'<circle cx="{n(ox + x)}" cy="{n(oy + y)}" r="{n(d / 2)}"/>',
+        long = L.FIX_L if name == 'slot' else d
+        items += [f'<rect x="{n(ox + x - long / 2)}" y="{n(oy + y - d / 2)}" width="{n(long)}" height="{n(d)}" rx="{n(d / 2)}"/>',
                   f'<path d="M{n(ox + x - 1)} {n(oy + y)}h2M{n(ox + x)} {n(oy + y - 1)}v2"/>']
-        if name != 'fixing':
+        if name != 'slot':
             items.append(f'<text x="{n(ox + x)}" y="{n(oy + y - 1.3)}" class="mid">{name}</text>')
         left = x < w / 2
         edge, end = (ox, ox - 3) if left else (ox + w, ox + w + 3)
         items += [f'<path class="dim" d="M{n(ox + x)} {n(oy + y)}H{n(end)}"/>',
                   f'<text x="{n(end + (-0.5 if left else 0.5))}" y="{n(oy + y + 0.6)}" class="{"end" if left else ""}">X {x:.2f}  Y {y:.3f}</text>']
     notes = [f'{L.VARIANT} panel, front view, mm from the top-left corner', f'Outline {w:.2f} x {h:.2f}',
-             f'Jack bores 4 x dia {L.JACK_BORE_D}, fixing holes 4 x dia {L.FIX_D}', 'Review drawing. Physical hold: not for ordering.']
+             f'Jack bores 4 x dia {L.JACK_BORE_D}, 2 slots {L.FIX_L} x {L.FIX_D}', 'Review drawing. Physical hold: not for ordering.']
     items += [f'<text x="2" y="{n(oy + h + 5 + 2.6 * i)}">{t}</text>' for i, t in enumerate(notes)]
     pw, ph = w + 2 * ox, h + oy + 16
     out.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(pw * scale)}" height="{n(ph * scale)}" viewBox="0 0 {n(pw)} {n(ph)}">\n'
@@ -91,11 +97,13 @@ def main() -> None:
     X.layer_svg(BOARD, drawings / f'{L.VARIANT}-rear-copper.svg', 'B.Cu,B.Mask,B.Silkscreen,Edge.Cuts', mirror=True)
     X.layer_svg(BOARD, drawings / f'{L.VARIANT}-front-copper.svg', 'F.Cu,F.Mask,Edge.Cuts')
     panel_drawing(drawings / f'{L.VARIANT}-panel.svg')
+    (drawings / 'panel-front.svg').write_text(A.svg(FACE))
     X.gerbers(BOARD, fab / 'gerber')
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(BOARD, fab / f'{L.VARIANT}-bom.csv')
     X.placement(BOARD, fab / f'{L.VARIANT}-placement.csv')
-    G.write_glb(BOARD, PANEL, CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(BOARD), L.BOARD_T, L.PANEL_T)
+    G.write_glb(BOARD, A.meshes(FACE, L.BOARD_T + G.P['body_depth']), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(BOARD), L.BOARD_T, L.PANEL_T,
+                nuts=A.nut_colours(FACE))
 
 
 if __name__ == '__main__':

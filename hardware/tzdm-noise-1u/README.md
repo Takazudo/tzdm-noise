@@ -5,6 +5,7 @@ Intellijel 1U noise source, 8HP: J1 is WHITE, J2 PINK, J3 BLUE, J4 BROWN. A 40.0
 | Path | Purpose |
 | --- | --- |
 | `cad/layout.py` | Only source of the board and panel geometry: positions, ground vias, silkscreen, outlines |
+| `cad/panel.py` | Names on the panel and the signal path of its lines. Positions come from `layout.py`, the look from `hardware/shared/panel/` |
 | `cad/tracks.py` | The tracks and signal vias, imported by `layout.py` |
 | `cad/build.py` | Writes the board, panel, drawings, review Gerbers and drill files, parts list, placement file and 3D assembly model |
 | `cad/width_study.py` | Shows that 6HP and 7HP are too narrow, 8HP fits, and a shrouded power header needs 9HP |
