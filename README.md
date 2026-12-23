@@ -13,7 +13,7 @@ The noise comes from the [Electric Druid NOISE2](https://electricdruid.net/produ
 
 The digital design of both variants is complete: circuit, simulation, boards, panels and 3D models. It is on physical hold. Nothing is ordered, built or measured.
 
-- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Documentation site with 3D viewers](https://tzdm-noise.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Shared hardware and tools](hardware/shared/README.md)
 - [Workflow](circuit/WORKFLOW.md)
 
