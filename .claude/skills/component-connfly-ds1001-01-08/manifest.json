@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "skill": "component-connfly-ds1001-01-08",
+  "records": [
+    {
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "line_id": "line-ds1001-01-08bt1nsf6x",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "DS1001-01-08BT1NSF6X-JKB",
+      "manufacturer": "CONNFLY",
+      "lcsc": "C72129",
+      "package": "DIP-8 socket, 7.62 mm between rows (THT)",
+      "source_ids": [
+        "src-ds1001-01-08bt1nsf6x-drawing",
+        "src-ds1001-01-08bt1nsf6x-jlcpcb",
+        "src-ds1001-01-08bt1nsf6x-project"
+      ],
+      "fact_ids": [
+        "fact-ds1001-01-08bt1nsf6x-manufacturer",
+        "fact-ds1001-01-08bt1nsf6x-body",
+        "fact-ds1001-01-08bt1nsf6x-land",
+        "fact-ds1001-01-08bt1nsf6x-ratings",
+        "fact-ds1001-01-08bt1nsf6x-pinout",
+        "fact-ds1001-01-08bt1nsf6x-lcsc-identity",
+        "fact-ds1001-01-08bt1nsf6x-application",
+        "fact-ds1001-01-08bt1nsf6x-procurement",
+        "fact-ds1001-01-08bt1nsf6x-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ds1001-01-08bt1nsf6x-chip"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "package and land",
+        "electrical limits",
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

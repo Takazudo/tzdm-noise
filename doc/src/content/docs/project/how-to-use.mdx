@@ -1,0 +1,35 @@
+---
+title: "How to use it"
+description: "What each noise colour is good for, what not to connect to an output, the power cable and the chip."
+sidebar_position: 2
+---
+
+## Take each colour from its own jack
+
+- **WHITE:** snares, hi-hats, wind through a filter, and the usual source for a sample and hold.
+- **PINK:** softer percussion, sea and rain, and testing filters or speakers by ear.
+- **BLUE:** thin hiss and the top end of a cymbal.
+- **BROWN:** thunder, distant traffic, and slow random movement as a modulation source.
+
+All four outputs run at once and can be used together. The peaks are about ±5 to ±7 V. An output that is shorted, or left open, does not change the others.
+
+BLUE is made from PINK and BROWN from WHITE, and PINK contains a little of WHITE, so they are not four independent signals. Two outputs joined by a stackable cable give the average of both and do no harm.
+
+## Never connect an external source to an output
+
+The outputs are protected against a short to ground, not against a hard external voltage. A supply rail of +12 V or −12 V on an output can put about 0.55 W into a 0.25 W resistor.
+
+## Fit the power cable with the power off
+
+- The red stripe goes to the **−12 V** side: pins 1 and 2.
+- A fully reversed cable is blocked by a diode in each rail.
+- **1U: a cable shifted by one row is not blocked.** The header has no shroud, and a shifted socket shorts a rail of the case to ground on the header itself. Check that no pin stands outside the socket before you switch on.
+- 3U: the shroud of the header takes a keyed socket one way only.
+
+## Fit the NOISE2 chip last
+
+1. Power the module without the chip. Measure the socket: pin 1 must be at 5 V against pin 8 (4.75 to 5.25 V).
+2. Switch the power off.
+3. Push the chip in with its notch on the side of the socket's notch.
+
+If the module stays silent after a very short power dip, switch it off for a few seconds. The chip has no brown-out reset, and this case has not been tested.

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-manufacturer",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-drawing",
+      "class": "PROJECT_STATE",
+      "value": "CONNFLY",
+      "unit": "NONE",
+      "conditions": "Distributor copy of the drawing.",
+      "locator": "Section: title block, sheet 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-body",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length_mm": 10.16,
+        "length_tolerance_mm": 0.5,
+        "width_mm": 10.16,
+        "seated_height_mm": 4.7,
+        "tail_mm": 2.8
+      },
+      "unit": "mm",
+      "conditions": "08 positions. The gap under the insulator is not dimensioned.",
+      "locator": "Position table row 08 and front view, sheet 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-land",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "row_pitch_mm": 7.62,
+        "pitch_mm": 2.54,
+        "hole_mm": 0.8,
+        "pad_mm": 1.6
+      },
+      "unit": "mm",
+      "conditions": "The pad size is a project choice.",
+      "locator": "Recommended hole pattern figure, sheet 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-ratings",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-drawing",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "current_A": 3,
+        "temp_C": "-40..105",
+        "pin_mm": "0.381..0.635"
+      },
+      "unit": "A / C / mm",
+      "conditions": "Family values.",
+      "locator": "Specification list table, sheet 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-pinout",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-drawing",
+      "class": "PROJECT_STATE",
+      "value": "Pin n of the socket is pin n of NOISE2; the notch marks the end with pins 1 and 8.",
+      "unit": "NONE",
+      "conditions": "The socket is symmetric, so the notch must be set by hand.",
+      "locator": "Top view figure, sheet 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-lcsc-identity",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C72129",
+        "manufacturer": "CONNFLY",
+        "mpn": "DS1001-01-08BT1NSF6X-JKB",
+        "variant": "listed model DS1001-01-08BT1NSF6X-JKB, brand CONNFLY Elec, package DIP-8; JLCPCB library Extended; stock 4138 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C72129",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-application",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-project",
+      "class": "PROJECT_STATE",
+      "value": "XU1, soldered to the footprint of U1 on the rear. Placed as tzdm-noise-1u: XU1; tzdm-noise-3u: XU1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The levels, the DC error and the loops are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-procurement",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C72129: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ds1001-01-08bt1nsf6x-mechanical-fit",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "source_id": "src-ds1001-01-08bt1nsf6x-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

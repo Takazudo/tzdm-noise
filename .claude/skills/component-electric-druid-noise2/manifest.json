@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-electric-druid-noise2",
+  "records": [
+    {
+      "record_id": "rec-noise2",
+      "line_id": "line-noise2",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "NOISE2",
+      "manufacturer": "Electric Druid",
+      "lcsc": "",
+      "package": "DIP-8, programmed chip",
+      "source_ids": [
+        "src-noise2-ds",
+        "src-noise2-article",
+        "src-noise2-program",
+        "src-noise2-product",
+        "src-noise2-project"
+      ],
+      "fact_ids": [
+        "fact-noise2-manufacturer",
+        "fact-noise2-orderable-identity",
+        "fact-noise2-pinout",
+        "fact-noise2-unused-pins",
+        "fact-noise2-signals",
+        "fact-noise2-pink-drive",
+        "fact-noise2-supply-limits",
+        "fact-noise2-brown-out",
+        "fact-noise2-licence",
+        "fact-noise2-outline",
+        "fact-noise2-application",
+        "fact-noise2-procurement",
+        "fact-noise2-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-noise2-supply"
+      ],
+      "open_domains": [
+        "electrical limits",
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

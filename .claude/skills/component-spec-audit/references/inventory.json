@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "generator_specs": [],
+  "assertions": {
+    "orderable_lines": 23,
+    "fitted_lines": 23,
+    "dnp_or_hand_fit_lines": 0,
+    "fitted_placements": 90,
+    "dnp_placements": 0
+  },
+  "exclusions": [],
+  "lines": [
+    {
+      "line_id": "line-wqp518ma",
+      "mpn": "WQP518MA",
+      "manufacturer": "Qingpu",
+      "lcsc": "",
+      "package": "3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)",
+      "dnp": false,
+      "owner_skill": "component-qingpu-wqp518ma",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "3.5 mm panel jack",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "J4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "J4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-noise2",
+      "mpn": "NOISE2",
+      "manufacturer": "Electric Druid",
+      "lcsc": "",
+      "package": "DIP-8, programmed chip",
+      "dnp": false,
+      "owner_skill": "component-electric-druid-noise2",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "white and pink noise generator",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "U1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "U1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ds1001-01-08bt1nsf6x",
+      "mpn": "DS1001-01-08BT1NSF6X-JKB",
+      "manufacturer": "CONNFLY",
+      "lcsc": "C72129",
+      "package": "DIP-8 socket, 7.62 mm between rows (THT)",
+      "dnp": false,
+      "owner_skill": "component-connfly-ds1001-01-08",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "DIP-8 machined-pin socket",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "XU1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "XU1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-opa4197ipwr",
+      "mpn": "OPA4197IPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2057327",
+      "package": "TSSOP-14 (PW)",
+      "dnp": false,
+      "owner_skill": "component-ti-opa4197ipwr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "quad output amplifier",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "U2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "U2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ua78l05acdr",
+      "mpn": "UA78L05ACDR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C87360",
+      "package": "SOIC-8 (D)",
+      "dnp": false,
+      "owner_skill": "component-ti-ua78l05acdr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "positive 5 V regulator",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "U3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "U3",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ss14-e3-61t",
+      "mpn": "SS14-E3/61T",
+      "manufacturer": "Vishay",
+      "lcsc": "C47460",
+      "package": "SMA (DO-214AC)",
+      "dnp": false,
+      "owner_skill": "component-vishay-ss14-e3-61t",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "supply polarity Schottky diode",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "D1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "D2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "D1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "D2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-littelfuse-1206l016wr",
+      "mpn": "1206L016WR",
+      "manufacturer": "Littelfuse",
+      "lcsc": "C151161",
+      "package": "1206",
+      "dnp": false,
+      "owner_skill": "component-littelfuse-1206l016wr",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "supply resettable fuse",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "F1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "F2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "F1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "F2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-pz254v-12-10p",
+      "mpn": "PZ254V-12-10P",
+      "manufacturer": "XFCN",
+      "lcsc": "C492422",
+      "package": "2x5 2.54 mm unboxed pin header, through hole, vertical",
+      "dnp": false,
+      "owner_skill": "component-xfcn-pz254v-12-10p",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "unshrouded Eurorack 10-pin power header",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "P1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-idc2-54-01-05pzs",
+      "mpn": "IDC2.54-01-05PZS",
+      "manufacturer": "XUNPU",
+      "lcsc": "C7501626",
+      "package": "2x5 shrouded header, 2.54 mm (THT)",
+      "dnp": false,
+      "owner_skill": "component-xunpu-idc2-54-01-05pzs",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "shrouded Eurorack 10-pin power header",
+      "placements": [
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "P1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07100rl",
+      "mpn": "RC0603FR-07100RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105588",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 ohm 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-075k6l",
+      "mpn": "RC0603FR-075K6L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114627",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "5.6 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R9",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0710kl",
+      "mpn": "RC0603FR-0710KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C98220",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R5",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0715kl",
+      "mpn": "RC0603FR-0715KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114661",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "15 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R8",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0733kl",
+      "mpn": "RC0603FR-0733KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C126359",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "33 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R10",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0747kl",
+      "mpn": "RC0603FR-0747KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105579",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "47 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R11",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-071ml",
+      "mpn": "RC0603FR-071ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105578",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 M 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R12",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc1206fr-071kl",
+      "mpn": "RC1206FR-071KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C131398",
+      "package": "1206",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 k 1 % 1206 resistor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "R16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "R16",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn101",
+      "mpn": "CC0603JRNPO9BN101",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14665",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-capacitors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 pF C0G capacitor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C11",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl10c102jb8nnnc",
+      "mpn": "CL10C102JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C163508",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 nF C0G capacitor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C10",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-grm1885c1h103ja01d",
+      "mpn": "GRM1885C1H103JA01D",
+      "manufacturer": "Murata",
+      "lcsc": "C85973",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-murata-grm1885c1h103ja01d",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 nF C0G capacitor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C13",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603krx7r9bb104",
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14663",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-capacitors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 nF X7R capacitor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C15",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl10a105kb8nnnc",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C15849",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 uF X5R capacitor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C12",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl31a106kbhnnne",
+      "mpn": "CL31A106KBHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C13585",
+      "package": "1206",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 uF X5R capacitor",
+      "placements": [
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-1u",
+          "refdes": "C4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-noise-3u",
+          "refdes": "C4",
+          "dnp": false
+        }
+      ]
+    }
+  ]
+}

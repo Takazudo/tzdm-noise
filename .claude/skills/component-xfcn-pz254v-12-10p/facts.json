@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-pz254v-12-10p-manufacturer",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-xfcn-drawing",
+      "class": "PROJECT_STATE",
+      "value": "XFCN",
+      "unit": "NONE",
+      "conditions": "XFCN-hosted drawing linked from XFCN's product page; title block reads XFCN 兴飞连接器, www.xfconn.com",
+      "locator": "Title block company row and PART NO row, physical PDF index 0, printed SHEET 1/1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-exact-identity",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-xfcn-product",
+      "class": "PROJECT_STATE",
+      "value": "PZ254V-12-10P: ordering code PZ254V-12-XX with XX = 10 positions (2x05)",
+      "unit": "NONE",
+      "conditions": "XFCN product page lists the exact part number and links the PZ254V-12-XX drawing; XX = 10 positions (2x05) per the drawing's Ordering Code block",
+      "locator": "Product detail rows 兴飞料号 and 封装规格; drawing Ordering Code block",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-ratings",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-xfcn-drawing",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "current_A": 3,
+        "temp_C": "-40..+105",
+        "withstand_VAC_1min": 600,
+        "insulation_Mohm_min": 1000,
+        "contact_mohm_max": 20
+      },
+      "unit": "A / V / C",
+      "conditions": "Series specification list on the XFCN-hosted drawing; no derating curve or per-contact conditions stated, so the 3 A figure is not a board or cable rating",
+      "locator": "SPECIFICATIONS list rows 1-5, physical PDF index 0, printed SHEET 1/1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-body",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-xfcn-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length_mm": 12.7,
+        "width_mm": 5.0,
+        "insulator_mm": 2.5,
+        "tail_below_mm": 3.0,
+        "contact_mm": 0.64
+      },
+      "unit": "mm",
+      "conditions": "Values on which the XFCN-hosted drawing and the LCSC mirror of the same revision (A1, 2024-06-04) agree. B = 12.70 from table row 2x05 in both; the hosted copy prints A = 70.16 in that row, a typo against the drawing formula (10.16), so A is not taken from it. Pin height above the insulator differs between the copies and is the separate fact fact-pz254v-12-10p-pin-above. Fit on a real board stays a mechanical-fit question.",
+      "locator": "Top/end views (width 5.0, insulator 2.5, tail 3.0, contact 0.64) and dimension table row 2x05 (B), physical PDF index 0, printed SHEET 1/1; same dimensions on the LCSC mirror",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-pin-above",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-xfcn-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "xfcn_hosted_mm": 6.1,
+        "xfcn_hosted_tol_mm": 0.2,
+        "xfcn_hosted_sha256": "4657a5d813897cf094b0cbdcc729869c107d62f4f287862afc99e4901c006b00",
+        "lcsc_mirror_mm": 6.0,
+        "lcsc_mirror_tol_mm": 0.2,
+        "lcsc_mirror_sha256": "8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01",
+        "worst_case_max_mm": 6.3
+      },
+      "unit": "mm",
+      "conditions": "Two copies of drawing revision A1 (2024-06-04) disagree: the XFCN-hosted copy prints 6.1 +/-0.20 above the insulator, the LCSC mirror prints 6.0 +/-0.20. Neither copy is taken as authoritative; measure the pin height on received parts. hardware/shared/gen/model_geometry.py uses 6.0 pending this check.",
+      "locator": "Front-view figure pin-above-insulator dimension, physical PDF index 0, printed SHEET 1/1, on both the XFCN-hosted copy and the LCSC mirror",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-land",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-xfcn-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pitch_mm": 2.54,
+        "hole_mm": "1.02 +/-0.05",
+        "project": "KiCad 10.0.9 PinHeader_2x05_P2.54mm_Vertical: drill 1.0, pads 1.7, pad 1 square at origin, pad 2 at +2.54 x (stock copy, not derived)"
+      },
+      "unit": "mm",
+      "conditions": "Project drill 1.0 is inside the drawn 1.02 +/-0.05 hole (XFCN-hosted drawing).",
+      "locator": "P.C.B Hole Layout figure, physical PDF index 0, printed SHEET 1/1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-pinout",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-doepfer-bus",
+      "class": "PROJECT_STATE",
+      "value": "Doepfer 10-pin module bus rows bottom to top -12V, GND, GND, GND, +12V; with the ribbon stripe on pin 1 this is pins 1-2 NEG_RAW, 3-8 GND, 9-10 POS_RAW. The header is unkeyed: the stripe must be aligned by the board marking, and a reversed cable is blocked by the series Schottkys D1/D2.",
+      "unit": "NONE",
+      "conditions": "Stripe-to-pin-1 convention and board silk need a mated check.",
+      "locator": "Figure bus connectors of A-100 modules, 10 pin version",
+      "provenance": "REFERENCE-DESIGN",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-cable",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-doepfer-bus",
+      "class": "PROJECT_STATE",
+      "value": "Mates a standard 2x5 IDC ribbon socket (Eurorack 10-to-16 or 10-to-10 power cable); the cable is external and not part of the board BOM.",
+      "unit": "NONE",
+      "conditions": "Reference socket for the geometry model: Wurth 61201023021. Reference cable: Doepfer A-100BM10. Neither is part of the board; the mated height with strain relief is scaled, not measured.",
+      "locator": "Section Power Supply and System Bus (a100t_e.htm), female sockets paragraph",
+      "provenance": "REFERENCE-DESIGN",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-lcsc-identity",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C492422",
+        "manufacturer": "XFCN",
+        "mpn": "PZ254V-12-10P",
+        "variant": "listed model PZ254V-12-10P, brand XFCN, package Plugin,P=2.54mm; JLCPCB library Extended; stock 135820 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C492422",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-application",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-project",
+      "class": "PROJECT_STATE",
+      "value": "P1 of the 1U board. A shrouded header needs a panel of 9HP there. Placed as tzdm-noise-1u: P1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The levels, the DC error and the loops are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-procurement",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C492422: 1 per module that uses it. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-mechanical-fit",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

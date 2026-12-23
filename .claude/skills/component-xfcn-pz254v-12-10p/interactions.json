@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-pz254v-12-10p-power-entry",
+      "record_ids": [
+        "rec-pz254v-12-10p"
+      ],
+      "fact_ids": [
+        "fact-pz254v-12-10p-pinout",
+        "fact-pz254v-12-10p-ratings"
+      ],
+      "conditions": "P1 pins 1-2 NEG_RAW, 3-8 GND, 9-10 POS_RAW feed D2 and D1. The header has no key. The Schottky diodes block a fully reversed cable. A socket shifted by one row joins one bus rail to GND through the header, ahead of the diodes and fuses.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
