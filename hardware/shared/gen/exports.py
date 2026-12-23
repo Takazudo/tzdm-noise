@@ -143,11 +143,13 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
                 notes.append(f'<text x="{n(px(cx))}" y="{n(py(cy) + (0.35 if small else 0.7))}" class="ref{" small" if small else ""}"'
                              + (f' transform="rotate(-90 {n(px(cx))} {n(py(cy))})"' if turn else '') + f'>{ref}</text>')
         items += notes
-    page_w, page_h = max(2 * w + gap + 12, 96), h + top + 16
+    page_w, page_h = max(2 * w + gap + 12, 62), h + top + 18
     foot = [title, 'Filled pads: jack tip, pin 1, diode cathode.',
-            '1. Rear surface-mount parts. 2. Power header and chip socket on the rear, soldered from the front.',
-            '3. Jacks and panel: tighten the nuts, then solder the jacks from the rear. 4. After the +5 V check: NOISE2 into its socket.']
-    items += [f'<text x="6" y="{n(top + h + 5 + 2.6 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
+            '1. Rear surface-mount parts.',
+            '2. Power header and chip socket on the rear, soldered from the front.',
+            '3. Jacks and panel: tighten the nuts, then solder the jacks from the rear.',
+            '4. After the +5 V check: NOISE2 into its socket.']
+    items += [f'<text x="6" y="{n(top + h + 4 + 2.1 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
     out.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(page_w * scale)}" height="{n(page_h * scale)}" viewBox="0 0 {n(page_w)} {n(page_h)}">\n'
         '<style>text{font:1.8px sans-serif;fill:#111}.note{font-size:1.4px}.ref{font-size:2px;font-weight:bold;text-anchor:middle;'
