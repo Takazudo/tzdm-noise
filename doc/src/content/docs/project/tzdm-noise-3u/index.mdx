@@ -1,9 +1,116 @@
 ---
 title: "tzdm-noise-3u"
-description: "Eurorack 3U noise source with four outputs. Schematic only so far."
+description: "Eurorack 3U, 3HP noise source with white, pink, blue and brown outputs: size, layout, nets, power cable, checks and holds."
 sidebar_position: 4
 ---
 
-J1 is WHITE, J2 PINK, J3 BLUE and J4 BROWN. The power header is shrouded.
+Eurorack 3U noise source with four outputs that all run at once. It has no knobs and no inputs. **Physical hold:** nothing is ordered, built or measured.
 
-**The schematic is complete; the board is not designed yet.** It has 44 parts and one socket. The [architecture](/docs/architecture/) page has the circuit and the net table.
+## It fits 3HP on a two-layer board
+
+| Item | Value |
+| --- | --- |
+| Panel | 14.90 × 128.50 mm (3HP), drawn 1.6 mm thick |
+| Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
+| Parts | 44 and the chip socket: 4 jacks on the front, everything else on the rear |
+| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, 7.5 mm from the left edge |
+
+<svg viewBox="0 0 62 128.5" width="300" role="img" aria-label="Front view of the panel with WHITE, PINK, BLUE and BROWN from top to bottom, the chip socket and the power header behind the lower half" style={{ maxWidth: "100%" }}>
+  <g fill="none" stroke="currentColor" strokeWidth="0.3">
+    <rect x="0.2" y="0.2" width="14.5" height="128.1" />
+    <circle cx="7.5" cy="3" r="1.6" />
+    <circle cx="7.5" cy="125.5" r="1.6" />
+    <circle cx="7.45" cy="17.07" r="3.3" />
+    <circle cx="7.45" cy="30.97" r="3.3" />
+    <circle cx="7.45" cy="44.87" r="3.3" />
+    <circle cx="7.45" cy="58.77" r="3.3" />
+    <rect x="0.55" y="81.05" width="10.16" height="10.66" strokeDasharray="1 0.7" />
+    <rect x="0.53" y="98.50" width="8.9" height="20.3" strokeDasharray="1 0.7" />
+  </g>
+  <g fill="currentColor" fontSize="3.6">
+    <text x="18" y="18.27">J1 WHITE</text>
+    <text x="18" y="32.17">J2 PINK</text>
+    <text x="18" y="46.07">J3 BLUE</text>
+    <text x="18" y="59.97">J4 BROWN</text>
+    <text x="18" y="87.58">NOISE2 (behind)</text>
+    <text x="18" y="109.85">Power (behind)</text>
+  </g>
+</svg>
+
+The jacks stand on the centre line, 13.90 mm apart. That is 0.22 mm more than on the multiples, because there is room. The NOISE2 socket and the power header stand behind the empty lower half of the panel. The bare panel does not name the jacks; the later artwork must do that. The board names every jack on its rear side.
+
+[Parts list](/docs/project/tzdm-noise-3u/bom/)
+
+## The fast chip signals stay below the op amp
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `/noise/WHITE_RAW` | U1.3, R2.1 | 0 or 5 V steps, 2.8 mm of track |
+| `/noise/PINK_RAW` | U1.7, C8.1 | High impedance, 6.7 mm of track, 7.2 mm away from `WHITE_RAW` |
+| `/noise/WHITE_DRV` | U2.1, R4.1, C16.1, C12.1, R13.1 | Also feeds BROWN |
+| `/noise/PINK_DRV` | U2.7, R7.1, C9.1, C10.1, R14.1 | Also feeds BLUE |
+| `/noise/WHITE_OUT`, `/noise/PINK_OUT`, `/noise/BLUE_OUT`, `/noise/BROWN_OUT` | J1.T, J2.T, J3.T, J4.T, each with its 1 kΩ resistor | |
+| `+5V` | U3.1, C4.1, C5.1, U1.1 | Stays on the board |
+| `/power-shrouded/NEG_RAW` | P1.1, P1.2, D2.1 | −12 V from the cable |
+| `/power-shrouded/POS_RAW` | P1.9, P1.10, D1.2 | +12 V from the cable |
+| `GND` | All sleeves, P1.3 to P1.8, U1.2, U1.4, U1.5, U1.6, U1.8 | Ground copper on both sides |
+| none | TN of J1 to J4 | |
+
+From top to bottom the board has the jacks, the op amp, the chip, the regulator and the header. The ground current of the chip therefore flows down to the header and not past the op amp. The inverting inputs of BLUE and BROWN stay 9.6 mm away from the chip outputs. The [architecture](/docs/architecture/) page explains the circuit.
+
+## The red stripe goes to the bottom
+
+Pin 1 and the red stripe are at the **bottom** of the installed module, marked `-12 V RED STRIPE`. Pins 1, 3, 5, 7 and 9 are the row at the left board edge, seen from the front.
+
+The header drawing shows the key slot in the middle of one long side but does not mark pin 1. The project assumes the slot is on the odd-pin side, so the key should face the left board edge, seen from the front. **Check the slot against pin 1 on the real part, and against your cable, before soldering the header.** The diodes block a reversed cable. The whole cable socket stays inside the panel width and ends 11.2 mm above the lower panel edge.
+
+## 2HP is too narrow for the chip socket
+
+| Width | Board | Left beside the socket pads | Left beside the header body |
+| --- | --- | --- | --- |
+| 2HP | 9.0 mm | −0.82 mm | −0.05 mm |
+| **3HP, chosen** | 14.5 mm | +4.68 mm | +5.45 mm |
+| 4HP | 19.6 mm | +9.78 mm | +10.55 mm |
+
+[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot.
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each of the 28 nets is one separate piece, and every open pin is alone |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Sleeve pad to the next jack body | 0.505 mm, 0.255 mm left after tolerances |
+| Sleeve pad of J1 to the board edge | 0.325 mm, and 0.30 mm is needed |
+| Shroud of the header to the board side | 0.33 mm, 0.155 mm left after tolerances |
+| Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
+| Bodies, terminals, chip and cable | No collision, also with the same module next door |
+| Chip socket to the plugged cable | 8.3 mm |
+| Tallest surface-mount part | 2.44 mm, below the 4.7 mm socket, so a lifting tool reaches the chip |
+| 100 nF capacitors | 2.8 mm or less from the supply pins |
+| Thread in front of the nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Ø8 mm plugs | 5.90 mm apart in the column, 7.24 mm to the same module next door |
+| Ø10 mm plugs, reported only | 3.90 mm apart in the column, 5.24 mm to the same module next door |
+
+The checks also reject 44 deliberate faults, such as a cut op amp input, a chip without its 5 V or a header that covers the chip.
+
+## Solder the header and the chip socket before the jacks
+
+1. Fit the rear surface-mount parts.
+2. Fit the header and the chip socket on the rear and solder them from the front.
+3. Fit the jacks and the panel, tighten the nuts, then solder the jacks from the rear.
+4. [Check the 5 V supply](/docs/project/how-to-use/#fit-the-noise2-chip-last), then push the NOISE2 chip in. Pin 1 is at the dot beside the socket, at the top left seen from the rear.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Stiffness: only the jacks hold the board. It hangs 54.4 mm below the last jack, and the header is 49.9 mm from the last jack axis | Plug and unplug the power cable on a real board |
+| Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
+| Size of the NOISE2 chip in its socket | Measure a real chip |
+| Nut, washer, screw head and plug sizes | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Noise levels, digital leakage, start-up and supply current | Bench tests, see [verification](/docs/verification/) |
