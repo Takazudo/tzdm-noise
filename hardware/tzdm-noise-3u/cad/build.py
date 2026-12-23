@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -75,13 +74,6 @@ def write(board, path: Path = PCB) -> None:
     T.save(board, path, T.INTERLOCKED_JACKS)
 
 
-def widen(svg: Path, width: int = 96) -> None:
-    """Room for the notes: the shared drawing is as wide as the two views, which are narrow here."""
-    head, body = svg.read_text().split('\n', 1)
-    _, _, _, height = re.search(r'viewBox="([^"]*)"', head)[1].split()
-    svg.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * 8}" height="{float(height) * 8:g}" viewBox="0 0 {width} {height}">\n{body}')
-
-
 def build() -> None:
     write(draw_board())
     T.panel_project(PANEL.with_suffix('.kicad_pro'))
@@ -96,9 +88,7 @@ def export() -> None:
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(PCB, fab / f'{L.VARIANT}-bom.csv')
     X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
-    assembly = drawings / f'{L.VARIANT}-assembly.svg'
-    X.assembly_drawing(PCB, assembly, L.VARIANT)
-    widen(assembly)
+    X.assembly_drawing(PCB, drawings / f'{L.VARIANT}-assembly.svg', L.VARIANT)
     X.layer_svg(PCB, drawings / 'board-front-copper.svg', 'F.Cu,Edge.Cuts')
     X.layer_svg(PCB, drawings / 'board-rear-copper.svg', 'B.Cu,Edge.Cuts', mirror=True)
     X.layer_svg(PANEL, drawings / 'panel-front.svg', 'F.Cu,F.Mask,Edge.Cuts')
