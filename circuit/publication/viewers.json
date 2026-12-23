@@ -2,5 +2,16 @@
   "schema_version": 1,
   "site": "https://tzdm-noise.zudolab.dev",
   "three": "0.180.0",
-  "variants": []
+  "variants": [
+    {
+      "id": "tzdm-noise-3u",
+      "sha256": "98e40a0c0b9a63a13e95070b65fe80ad9d784d7a47ab890b25fe2553a204c464",
+      "bytes": 1948124,
+      "sources": {
+        "hardware/tzdm-noise-3u/cad/tzdm-noise-3u.kicad_pcb": "062e2f0d059fa47634b3d153b326157c6830b265d2cc275306c1767c9f8c3d02",
+        "hardware/tzdm-noise-3u/cad/tzdm-noise-3u-panel.kicad_pcb": "169390e67af05079a7ab857488f6885b9fa24312a2db548c00e34e30f96e60fb",
+        "hardware/shared/gen/model_geometry.py": "4e2f121dee4d130e824e0a0811c6f476b483370e0be929b64626bf5174b712e1"
+      }
+    }
+  ]
 }
