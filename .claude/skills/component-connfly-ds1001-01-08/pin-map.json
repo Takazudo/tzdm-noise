@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ds1001-01-08bt1nsf6x",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "symbol": "none (drawn as U1)",
+      "footprint": "DIP-8_Socket_CONNFLY_DS1001_W7.62mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "contact",
+          "net": "XU1: +5V"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "contact",
+          "net": "XU1: GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "3",
+          "footprint_pad": "3",
+          "function": "contact",
+          "net": "XU1: WHITE_RAW"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "4",
+          "footprint_pad": "4",
+          "function": "contact",
+          "net": "XU1: GND"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "5",
+          "footprint_pad": "5",
+          "function": "contact",
+          "net": "XU1: GND"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "6",
+          "footprint_pad": "6",
+          "function": "contact",
+          "net": "XU1: GND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "7",
+          "footprint_pad": "7",
+          "function": "contact",
+          "net": "XU1: PINK_RAW"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "8",
+          "footprint_pad": "8",
+          "function": "contact",
+          "net": "XU1: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

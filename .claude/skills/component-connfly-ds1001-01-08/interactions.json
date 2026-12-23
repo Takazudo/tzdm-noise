@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ds1001-01-08bt1nsf6x-chip",
+      "record_ids": [
+        "rec-ds1001-01-08bt1nsf6x"
+      ],
+      "fact_ids": [
+        "fact-ds1001-01-08bt1nsf6x-body",
+        "fact-ds1001-01-08bt1nsf6x-land"
+      ],
+      "conditions": "The joints come out on the front, so the socket cannot stand behind a jack. Its room above the rear includes the chip.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+(kicad_sch
+  (version 20260306)
+  (generator "tzdm_schgen")
+  (generator_version "10.0")
+  (uuid "67c6f5af-3e72-573d-9bb6-b7a12102aa15")
+  (paper "A3")
+  (title_block (title "+5 V supply") (comment 1 "Draft for review. Physical hold, see the verification page."))
+  (lib_symbols
+    (symbol "tzdm-noise:C"
+          (pin_numbers
+            (hide yes)
+          )
+          (pin_names
+            (offset 0.254)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "Reference" "C"
+            (at 0.635 2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Value" "C"
+            (at 0.635 -2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Footprint" ""
+            (at 0.9652 -3.81 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" ""
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "Unpolarized capacitor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "cap capacitor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_fp_filters" "C_*"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "C_0_1"
+            (polyline
+              (pts
+                (xy -2.032 0.762) (xy 2.032 0.762)
+              )
+              (stroke
+                (width 0.508)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy -2.032 -0.762) (xy 2.032 -0.762)
+              )
+              (stroke
+                (width 0.508)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (symbol "C_1_1"
+            (pin passive line
+              (at 0 3.81 270)
+              (length 2.794)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 0 -3.81 90)
+              (length 2.794)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "2"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
+    (symbol "tzdm-noise:PWR_FLAG"
+          (power global)
+          (pin_numbers
+            (hide yes)
+          )
+          (pin_names
+            (offset 0)
+            (hide yes)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "Reference" "#FLG"
+            (at 0 1.905 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Value" "PWR_FLAG"
+            (at 0 3.81 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Footprint" ""
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" ""
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "Special symbol for telling ERC where power comes from"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "flag power"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "PWR_FLAG_0_0"
+            (pin power_out line
+              (at 0 0 90)
+              (length 0)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (symbol "PWR_FLAG_0_1"
+            (polyline
+              (pts
+                (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
+    (symbol "tzdm-noise:R"
+          (pin_numbers
+            (hide yes)
+          )
+          (pin_names
+            (offset 0)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "Reference" "R"
+            (at 2.032 0 90)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Value" "R"
+            (at 0 0 90)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Footprint" ""
+            (at -1.778 0 90)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" ""
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "Resistor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "R res resistor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_fp_filters" "R_*"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "R_0_1"
+            (rectangle
+              (start -1.016 -2.54)
+              (end 1.016 2.54)
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (symbol "R_1_1"
+            (pin passive line
+              (at 0 3.81 270)
+              (length 1.27)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 0 -3.81 90)
+              (length 1.27)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "2"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
+    (symbol "tzdm-noise:UA78L05ACDR"
+        (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "UA78L05ACDR" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Description" "+5 V 100 mA linear regulator, SOIC-8" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (symbol "UA78L05ACDR_0_1"
+          (rectangle (start -10.16 5.08) (end 10.16 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+        )
+        (symbol "UA78L05ACDR_1_1"
+          (pin power_in line (at -12.7 2.54 0) (length 2.54) (name "IN" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+          (pin power_out line (at 12.7 2.54 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+          (pin power_in line (at -6.35 -7.62 90) (length 2.54) (name "COM" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+          (pin power_in line (at -3.81 -7.62 90) (length 2.54) (name "COM" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+          (pin power_in line (at -1.27 -7.62 90) (length 2.54) (name "COM" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+          (pin power_in line (at 1.27 -7.62 90) (length 2.54) (name "COM" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+          (pin no_connect line (at 12.7 0 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+          (pin no_connect line (at 12.7 -2.54 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+        )
+      )
+  )
+  (symbol (lib_id "tzdm-noise:R") (at 38.1 38.1 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "aaee22eb-2c14-537c-8a7a-3cd484bbbc47")
+    (property "Reference" "R1" (at 40.64 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100 1%" (at 40.64 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-noise:R_0603_1608Metric" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "RC0603FR-07100RL" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C105588" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "+5 V supply filter" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "94289613-47bf-5288-a278-023bccdd167a"))
+    (pin "2" (uuid "fed1e6f4-9151-50ae-b833-5db1e67f02b9"))
+    (instances
+      (project "tzdm-noise-1u"
+        (path "/51d72efd-f2c5-58f5-ae58-63d7edc77483/8e94002c-219e-547c-a724-bf5ee95f0527" (reference "R1") (unit 1))
+      )
+      (project "tzdm-noise-3u"
+        (path "/6afe7ce2-833c-5d41-820e-51da0fff971c/bd03a999-858b-5c16-a7b9-e36c6ea23b31" (reference "R1") (unit 1))
+      )
+    )
+  )
+  (global_label "VCC" (shape passive) (at 38.1 34.29 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4bce539d-e9f3-598f-9a69-2a115da52d30"))
+  (label "REG_IN" (at 38.1 41.91 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a368e0ac-dca3-50f9-a583-7edd546c43ac"))
+  (symbol (lib_id "tzdm-noise:C") (at 88.9 38.1 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "6a146857-fb43-52cc-8491-145b4782ca34")
+    (property "Reference" "C3" (at 91.44 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "1u 50V X5R" (at 91.44 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-noise:C_0603_1608Metric" (at 88.9 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 88.9 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "CL10A105KB8NNNC" (at 88.9 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Samsung Electro-Mechanics" (at 88.9 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C15849" (at 88.9 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "regulator input" (at 88.9 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "ff81b339-cef8-5c2c-8ed3-3e2b178fed83"))
+    (pin "2" (uuid "22b602ba-4d3c-5da9-a5b5-5e7703f18f63"))
+    (instances
+      (project "tzdm-noise-1u"
+        (path "/51d72efd-f2c5-58f5-ae58-63d7edc77483/8e94002c-219e-547c-a724-bf5ee95f0527" (reference "C3") (unit 1))
+      )
+      (project "tzdm-noise-3u"
+        (path "/6afe7ce2-833c-5d41-820e-51da0fff971c/bd03a999-858b-5c16-a7b9-e36c6ea23b31" (reference "C3") (unit 1))
+      )
+    )
+  )
+  (label "REG_IN" (at 88.9 34.29 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "02cc6abb-5eaa-5475-8f95-c852850362c1"))
+  (global_label "GND" (shape passive) (at 88.9 41.91 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9e386fb0-ad30-5712-ae99-c708ef9ebf53"))
+  (symbol (lib_id "tzdm-noise:UA78L05ACDR") (at 165.1 38.1 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "b25e9acd-ccde-555d-a9ae-4e4d9785ffb4")
+    (property "Reference" "U3" (at 167.64 30.48 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "UA78L05ACDR" (at 167.64 50.8 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-noise:SOIC-8_3.9x4.9mm_P1.27mm" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "UA78L05ACDR" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C87360" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "+5 V regulator" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "8" (uuid "b8a512d9-c65b-5f94-a103-cbaf76f97d95"))
+    (pin "1" (uuid "e4cd5bf6-3136-5d03-93c9-620b339f6ae5"))
+    (pin "2" (uuid "136b4996-a5ad-5bfa-8393-bcdd09ac78ee"))
+    (pin "3" (uuid "672a7d2a-7941-5c83-806e-d11b2140d53b"))
+    (pin "6" (uuid "5a168b36-f2d7-54c6-a5d5-769bf8b7c709"))
+    (pin "7" (uuid "dd7a066a-e552-56c9-acb1-16a6fccb6473"))
+    (pin "4" (uuid "eba97f48-944a-51ea-b0a1-8a5697864bf1"))
+    (pin "5" (uuid "761e6c61-e614-5559-bab6-a41d46dbcb57"))
+    (instances
+      (project "tzdm-noise-1u"
+        (path "/51d72efd-f2c5-58f5-ae58-63d7edc77483/8e94002c-219e-547c-a724-bf5ee95f0527" (reference "U3") (unit 1))
+      )
+      (project "tzdm-noise-3u"
+        (path "/6afe7ce2-833c-5d41-820e-51da0fff971c/bd03a999-858b-5c16-a7b9-e36c6ea23b31" (reference "U3") (unit 1))
+      )
+    )
+  )
+  (label "REG_IN" (at 152.4 35.56 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0dd41ab1-b787-5ea1-87a6-055a1e579670"))
+  (global_label "+5V" (shape passive) (at 177.8 35.56 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8cc98235-73d9-5507-831f-cd1dc8ab5c1f"))
+  (global_label "GND" (shape passive) (at 158.75 45.72 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6aa1de46-a2aa-5c15-94f2-b1c94b2aa776"))
+  (global_label "GND" (shape passive) (at 161.29 45.72 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a0b63e2a-a53b-563f-8247-73c343287812"))
+  (global_label "GND" (shape passive) (at 163.83 45.72 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e4868dee-8bff-502c-af1a-37de8bf810d6"))
+  (global_label "GND" (shape passive) (at 166.37 45.72 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4e709a4c-5dd2-5885-97cb-1d9a06053774"))
+  (no_connect (at 177.8 38.1) (uuid "ae476e26-b1f5-5a87-b3ce-ee2b4469908b"))
+  (no_connect (at 177.8 40.64) (uuid "23ca7939-e10c-5e6b-873b-8654c62bf9e3"))
+  (symbol (lib_id "tzdm-noise:C") (at 241.3 38.1 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "14cc97a1-3595-5ebf-80d3-a20033c6da36")
+    (property "Reference" "C4" (at 243.84 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "10u 50V X5R" (at 243.84 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-noise:C_1206_3216Metric" (at 241.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 241.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "CL31A106KBHNNNE" (at 241.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Samsung Electro-Mechanics" (at 241.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C13585" (at 241.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "+5 V bulk" (at 241.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "c6ff1558-3928-5be4-ac90-ca6e261b338a"))
+    (pin "2" (uuid "70c3b1d6-57f8-547b-bc9c-9c65d51e213c"))
+    (instances
+      (project "tzdm-noise-1u"
+        (path "/51d72efd-f2c5-58f5-ae58-63d7edc77483/8e94002c-219e-547c-a724-bf5ee95f0527" (reference "C4") (unit 1))
+      )
+      (project "tzdm-noise-3u"
+        (path "/6afe7ce2-833c-5d41-820e-51da0fff971c/bd03a999-858b-5c16-a7b9-e36c6ea23b31" (reference "C4") (unit 1))
+      )
+    )
+  )
+  (global_label "+5V" (shape passive) (at 241.3 34.29 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "58baf783-1514-5ce5-b639-a97da953b699"))
+  (global_label "GND" (shape passive) (at 241.3 41.91 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "81fe3df1-2095-538d-aaaa-06219e850d79"))
+  (symbol (lib_id "tzdm-noise:PWR_FLAG") (at 63.5 83.82 0) (unit 1)
+    (exclude_from_sim no) (in_bom no) (on_board no) (dnp no)
+    (uuid "32cfc991-66cb-5a1a-9d09-95f265ca0081")
+    (property "Reference" "#FLG4" (at 66.04 78.74 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Value" "PWR_FLAG" (at 66.04 88.9 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 63.5 83.82 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 63.5 83.82 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "d52c5d35-a1b0-5886-972a-2cc25ee8514f"))
+    (instances
+      (project "tzdm-noise-1u"
+        (path "/51d72efd-f2c5-58f5-ae58-63d7edc77483/8e94002c-219e-547c-a724-bf5ee95f0527" (reference "#FLG4") (unit 1))
+      )
+      (project "tzdm-noise-3u"
+        (path "/6afe7ce2-833c-5d41-820e-51da0fff971c/bd03a999-858b-5c16-a7b9-e36c6ea23b31" (reference "#FLG4") (unit 1))
+      )
+    )
+  )
+  (label "REG_IN" (at 63.5 83.82 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3814745c-43a0-599c-b45b-3cff6e680c67"))
+  (embedded_fonts no)
+)

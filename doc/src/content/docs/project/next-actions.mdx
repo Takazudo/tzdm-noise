@@ -1,0 +1,36 @@
+---
+title: "Next actions"
+description: "What is done, what is open, and what holds a prototype order."
+sidebar_position: 5
+---
+
+## The circuit is done and the boards are next
+
+| Step | State |
+| --- | --- |
+| Circuit, netlist checks, simulation, parts evidence | Done |
+| [1U board and panel](https://github.com/Takazudo/tzdm-noise/issues/3) | Open |
+| [3U board and panel](https://github.com/Takazudo/tzdm-noise/issues/4) | Open |
+| [3D viewers, parts lists and complete documentation](https://github.com/Takazudo/tzdm-noise/issues/5) | Open |
+
+The [build epic](https://github.com/Takazudo/tzdm-noise/issues/1) has the record.
+
+## Holds before any prototype order
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Jack nut, washer, plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
+| WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
+| The supply current and the outline of NOISE2 are not published; the design uses 10 mA and a usual DIP-8 body | Measure one chip |
+| NOISE2 may hang after a short supply dip | Switch a powered chip off and on quickly on a breadboard |
+| The converter behind the pink output is modelled, not measured | Record the pink output of a real chip |
+| The gap under the socket body has no dimension | Measure one socket |
+| The fuse data sheet was read from a distributor copy only | Read the Littelfuse original |
+| The mated height of the power cable is estimated | Measure a cable on each header |
+
+One chip on a breadboard settles three of these rows. It is the cheapest next step.
+
+## Later work
+
+- Panel artwork with the four names.

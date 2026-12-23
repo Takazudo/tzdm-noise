@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-noise2",
+      "record_id": "rec-noise2",
+      "aliases": {
+        "mpn": [
+          "NOISE2"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Electric Druid"
+        ],
+        "function": [
+          "white and pink noise generator"
+        ]
+      },
+      "positive": [
+        "check NOISE2 pinout",
+        "review the white and pink noise generator NOISE2"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

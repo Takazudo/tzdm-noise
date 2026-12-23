@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ds1001-01-08bt1nsf6x",
+      "record_id": "rec-ds1001-01-08bt1nsf6x",
+      "aliases": {
+        "mpn": [
+          "DS1001-01-08BT1NSF6X-JKB"
+        ],
+        "lcsc": [
+          "C72129"
+        ],
+        "manufacturer": [
+          "CONNFLY"
+        ],
+        "function": [
+          "DIP-8 machined-pin socket"
+        ]
+      },
+      "positive": [
+        "check DS1001-01-08BT1NSF6X-JKB pinout",
+        "review the DIP-8 machined-pin socket DS1001-01-08BT1NSF6X-JKB",
+        "audit C72129"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

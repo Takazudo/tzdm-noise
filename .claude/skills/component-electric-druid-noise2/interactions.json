@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-noise2-supply",
+      "record_ids": [
+        "rec-noise2"
+      ],
+      "fact_ids": [
+        "fact-noise2-supply-limits",
+        "fact-noise2-brown-out"
+      ],
+      "conditions": "U3 supplies the chip alone. Check +5 V at the empty socket before the chip goes in, then measure its current.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

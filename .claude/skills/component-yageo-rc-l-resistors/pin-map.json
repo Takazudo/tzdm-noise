@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-rc0603fr-07100rl",
+      "record_id": "rec-rc0603fr-07100rl",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R1: VCC"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R1: REG_IN"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-075k6l",
+      "record_id": "rec-rc0603fr-075k6l",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R2: WHITE_RAW, R9: BLUE_IN"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R2: WHITE_LP, R9: BLUE_FB"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0710kl",
+      "record_id": "rec-rc0603fr-0710kl",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R4: WHITE_DRV, R5: WHITE_FB"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R4: WHITE_FB, R5: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0715kl",
+      "record_id": "rec-rc0603fr-0715kl",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R8: PINK_FB"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R8: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0733kl",
+      "record_id": "rec-rc0603fr-0733kl",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R7: PINK_DRV, R10: BLUE_DRV"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R7: PINK_FB, R10: BLUE_FB"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0747kl",
+      "record_id": "rec-rc0603fr-0747kl",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R11: BROWN_IN"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R11: BROWN_FB"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-071ml",
+      "record_id": "rec-rc0603fr-071ml",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R3: WHITE_IN, R6: PINK_IN, R12: BROWN_DRV"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R3: GND, R6: GND, R12: BROWN_FB"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc1206fr-071kl",
+      "record_id": "rec-rc1206fr-071kl",
+      "symbol": "R",
+      "footprint": "R_1206_3216Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R13: WHITE_DRV, R14: PINK_DRV, R15: BLUE_DRV, R16: BROWN_DRV"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R13: WHITE_OUT, R14: PINK_OUT, R15: BLUE_OUT, R16: BROWN_OUT"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

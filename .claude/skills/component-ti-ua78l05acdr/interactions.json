@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ua78l05acdr-load",
+      "record_ids": [
+        "rec-ua78l05acdr"
+      ],
+      "fact_ids": [
+        "fact-ua78l05acdr-input-recommended",
+        "fact-ua78l05acdr-output-voltage",
+        "fact-ua78l05acdr-thermal"
+      ],
+      "conditions": "The only load is NOISE2 with a budget of 10 mA. Check +5 V at the socket before the chip goes in.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

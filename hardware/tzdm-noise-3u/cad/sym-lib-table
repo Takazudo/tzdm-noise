@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "tzdm-noise") (type "KiCad") (uri "${KIPRJMOD}/../../shared/lib/tzdm-noise.kicad_sym") (options "") (descr "Shared library"))
+)

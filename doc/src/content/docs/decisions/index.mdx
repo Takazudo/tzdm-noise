@@ -1,0 +1,24 @@
+---
+title: "Decisions"
+description: "Accepted choices for the four-colour noise source and their reasons."
+sidebar_position: 1
+---
+
+| Decision | Reason |
+| --- | --- |
+| NOISE2 as the source | One chip gives white and a true pink noise, with no selection of transistors and no trimming |
+| Chip in a socket, bought from its maker | It is sold as a DIP only. Its program excludes commercial use, so programming a surface-mount chip would need permission |
+| Four fixed outputs, no controls | The module stays small, and level control belongs in a mixer |
+| Similar peaks of about ±5 V, not equal loudness | White is then about 5 dB louder, and no output wastes range |
+| One amplifier for each output, all in one OPA4197IPWR | A shorted output does not change the others |
+| 1 kΩ outside the feedback loop | The loop never sees the cable. 1 % of level does not matter for noise |
+| Output resistor in size 1206 | An output held at a supply rail puts 0.15 W into it, more than a 0603 may take |
+| 100 pF across the WHITE feedback | Without this the phase margin was 38 degrees; now it is 67 |
+| 100 pF in the PINK stage, not the planned 180 pF | 180 pF took too much treble from BLUE, which then fell to 1.27 V RMS |
+| 5 V supply on its own sheet | Another tzdm module can take it over unchanged |
+| UA78L05ACDR regulator | Made by TI with a full data sheet, stable without special capacitors, in stock |
+| 1U at 8HP with a header without a shroud | A shrouded header needs 9HP by calculation, because its body cannot stand over the jack terminals |
+| 3U at 3HP with a shrouded header | The taller board has room for it |
+| All surface-mount parts on the rear | One assembly side, and the jacks keep the front |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panels without artwork | The panel design is planned separately, across several modules |

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-pz254v-12-10p-exact-orderable-identity",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-manufacturer",
+        "fact-pz254v-12-10p-exact-identity",
+        "fact-pz254v-12-10p-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-electrical-limits",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-package-and-land",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pin above.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-body",
+        "fact-pz254v-12-10p-pin-above",
+        "fact-pz254v-12-10p-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-pin-above"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-pinout",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pinout.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-harness",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "harness",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: cable.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-cable"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-cable"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-project-operating-point",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-procurement",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-mechanical-fit",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-mechanical-fit"
+      ]
+    }
+  ]
+}

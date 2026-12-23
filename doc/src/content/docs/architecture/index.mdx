@@ -1,0 +1,62 @@
+---
+title: "Architecture"
+description: "Circuit, nets, filters and supplies of the four-colour noise source."
+sidebar_position: 1
+---
+
+## The chip makes two colours, and one stage each makes the others
+
+```mermaid
+flowchart LR
+  U1["NOISE2"] -- "white, 0 or 5 V" --> LP["28 kHz low-pass"] --> A["Amp A, x2"] --> RA["1 kΩ"] --> W((WHITE))
+  U1 -- "pink, 16 steps" --> B["Amp B, x3.2"] --> RB["1 kΩ"] --> P((PINK))
+  B --> C["Amp C, high-pass"] --> RC["1 kΩ"] --> BL((BLUE))
+  A --> D["Amp D, integrator"] --> RD["1 kΩ"] --> BR((BROWN))
+```
+
+One OPA4197IPWR holds all four amplifiers. The circuit is the same in both variants.
+
+| Output | Values | Effect |
+| --- | --- | --- |
+| WHITE | 5.6 kΩ and 1 nF, then 100 nF into 1 MΩ, gain 2 (10 kΩ / 10 kΩ, 100 pF) | Turns the pulses of the chip into an analog signal |
+| PINK | 100 nF into 1 MΩ, gain 3.2 (33 kΩ / 15 kΩ, 100 pF) | Buffers the weak converter of the chip |
+| BLUE | PINK through 1 nF and 5.6 kΩ, feedback 33 kΩ and 100 pF | +6 dB per octave on pink gives +3 dB |
+| BROWN | WHITE through 1 µF and 47 kΩ, feedback 1 MΩ and 10 nF | −6 dB per octave on white |
+
+- **The feedback comes from the amplifier side of the 1 kΩ resistor.** A cable can then not make an amplifier unstable. The output impedance is 1 kΩ, so a 100 kΩ input lowers the level by 1 %.
+- **BLUE and BROWN are tapped before the 1 kΩ,** so a shorted WHITE or PINK jack does not change them.
+- **No capacitor goes from the pink pin to ground.** The impedance of the converter changes with its value, and a filter there would change with it.
+- **The four unused pins of the chip are on ground.** Its published program sets them as inputs and turns the reset function of pin 4 off.
+
+## Nets
+
+Both variants have the same references and nets.
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `WHITE_OUT`, `PINK_OUT`, `BLUE_OUT`, `BROWN_OUT` | tip of J1, J2, J3, J4 and R13, R14, R15, R16 | After the 1 kΩ |
+| `WHITE_DRV`, `PINK_DRV`, `BLUE_DRV`, `BROWN_DRV` | U2.1, U2.7, U2.8, U2.14 | Amplifier outputs |
+| `VCC`, `VEE` | U2.4, U2.11 | Rails behind the diodes and fuses; VCC also feeds the 5 V supply |
+| `+5V` | U3.1, U1.1, C4, C5 | For NOISE2 only; never leaves the board |
+| `GND` | U1.2, U1.4, U1.5, U1.6, U1.8, U3.2, U3.3, U3.6, U3.7, P1.3 to P1.8, jack sleeves | One ground |
+| none | switch contact of J1 to J4, U3.4, U3.5 | Explicit no-connects |
+
+`hardware/shared/gen/spec.py` is the complete list.
+
+## Power entry and the 5 V supply
+
+```mermaid
+flowchart LR
+  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+  VCC --> R1["100 Ω, 1 µF"] --> U3["UA78L05A"] --> V5["+5 V, 10 µF and 100 nF"]
+```
+
+| | +12 V | −12 V |
+| --- | --- | --- |
+| Supply budget: data sheet maxima, and 10 mA for the chip | 22 mA | 6 mA |
+
+- NOISE2 has no published supply current. The 10 mA are an assumption.
+- The 100 Ω and 1 µF keep the pulses of the chip away from the amplifier supply.
+- The regulator turns at most 120 mW into heat, about 14 °C above the air.
+- The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. The diodes block a reversed power cable. On the 1U neither protects against a [cable shifted by one row](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off).
