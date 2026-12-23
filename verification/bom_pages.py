@@ -42,10 +42,10 @@ def page(variant, read=read):
             raise ValueError(f'{variant}: quantity {row["Quantity"]} for {len(refs)} references')
         # The socket sits on the footprint of the chip, so its row has no footprint of its own.
         (bom if row['Footprint'] else off_board).update({ref: row['MPN'] for ref in refs})
-    if (board := board_refs(read(f'hardware/{variant}/cad/{variant}.kicad_pcb'))) != bom:
-        raise ValueError(f'{variant}: BOM {bom} differs from the board {board}')
     if set(off_board) != {'XU1'}:
         raise ValueError(f'{variant}: only the socket XU1 may have no footprint, found {sorted(off_board)}')
+    if (board := board_refs(read(f'hardware/{variant}/cad/{variant}.kicad_pcb'))) != bom:
+        raise ValueError(f'{variant}: BOM {bom} differs from the board {board}')
     bom |= off_board
     inventory, slugs = {}, {}
     for line in json.loads(read(INVENTORY))['lines']:
