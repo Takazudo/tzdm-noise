@@ -143,7 +143,7 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
                 notes.append(f'<text x="{n(px(cx))}" y="{n(py(cy) + (0.35 if small else 0.7))}" class="ref{" small" if small else ""}"'
                              + (f' transform="rotate(-90 {n(px(cx))} {n(py(cy))})"' if turn else '') + f'>{ref}</text>')
         items += notes
-    page_w, page_h = max(2 * w + gap + 12, 62), h + top + 16
+    page_w, page_h = max(2 * w + gap + 12, 96), h + top + 16
     foot = [title, 'Filled pads: jack tip, pin 1, diode cathode.',
             '1. Rear surface-mount parts. 2. Power header and chip socket on the rear, soldered from the front.',
             '3. Jacks and panel: tighten the nuts, then solder the jacks from the rear. 4. After the +5 V check: NOISE2 into its socket.']
