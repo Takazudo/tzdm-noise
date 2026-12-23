@@ -1,9 +1,101 @@
 ---
 title: "tzdm-noise-1u"
-description: "Intellijel 1U noise source with four outputs. Schematic only so far."
+description: "Intellijel 1U noise source at 8HP: size, layout, nets, checks and holds."
 sidebar_position: 3
 ---
 
-J1 is WHITE, J2 PINK, J3 BLUE and J4 BROWN. The power header is unshrouded.
+Noise source for Intellijel 1U with four outputs: WHITE, PINK, BLUE and BROWN. It has no inputs and no controls. **Physical hold: nothing has been built or fitted.**
 
-**The schematic is complete; the board is not designed yet.** It has 44 parts and one socket. The [architecture](/docs/architecture/) page has the circuit and the net table.
+## Size: 8HP, about 39 mm deep with the power cable
+
+| Item | Value |
+| --- | --- |
+| Panel | 40.30 × 39.65 mm, mechanical only, no artwork yet |
+| Board | 40.0 × 21.6 mm, 2 layers, 1.6 mm |
+| Depth behind the panel | 20.6 mm to the top of the noise chip (trial height), 28.8 mm to the top of the cable socket, 38.8 mm with a trial cable bend (42.0 mm worst case) |
+| Parts | 44 and one chip socket: four jacks on the front; the header, the socket and 38 surface-mount parts on the rear |
+| Fixing | Four Ø3.2 mm holes at X 7.50 and 32.90 mm |
+| Power | Eurorack 10-pin, ±12 V |
+
+## Layout: power header, jacks, noise chip
+
+Seen from the front, the power header is at the left, the jacks are in the middle and the chip socket is at the right. The header and the socket sit on the rear and are soldered from the front.
+
+| Jack | Output | Place | X, mm | Y, mm |
+| --- | --- | --- | --- | --- |
+| J1 | WHITE | top left | 11.54 | 13.775 |
+| J2 | PINK | top right | 23.74 | 15.875 |
+| J3 | BLUE | bottom left | 11.54 | 23.775 |
+| J4 | BROWN | bottom right | 23.74 | 25.875 |
+
+The rear names each output, the header pins, NOISE2 and its pin 1. The pads next to the labels `+5V`, `VCC`, `VEE` and `GND` are the test points. The [parts list](/docs/project/tzdm-noise-1u/bom/) has every part.
+
+| Net | Connected pins | Note |
+| --- | --- | --- |
+| `WHITE_RAW` | U1.3, R2.1 | Pulses of the chip, 2.8 mm of track |
+| `PINK_RAW` | U1.7, C8.1 | High impedance, on the other side of the chip |
+| `WHITE_DRV` | U2.1, R4.1, C16.1, R13.1, C12.1 | Feeds J1 and the BROWN amplifier |
+| `PINK_DRV` | U2.7, R7.1, C9.1, R14.1, C10.1 | Feeds J2 and the BLUE amplifier |
+| `BLUE_FB` | U2.9, R9.2, R10.2, C11.2 | Summing node, 14.9 mm or more from pins 3 and 7 of NOISE2 |
+| `BROWN_FB` | U2.13, R11.2, R12.2, C13.2 | Summing node, 14.9 mm or more from the same pins |
+| `WHITE_OUT`, `PINK_OUT`, `BLUE_OUT`, `BROWN_OUT` | R13.2 and J1.T, R14.2 and J2.T, R15.2 and J3.T, R16.2 and J4.T | After the 1 kΩ |
+| `+5V` | U3.1, C4.1, C5.1, U1.1 | Stays at the right end of the board |
+
+The [architecture](/docs/architecture/) page has the circuit.
+
+## The chip's ground current stays harmless
+
+The front is an almost unbroken ground plane; only two short tracks cross it. The return current of NOISE2 enters at the right and spreads over the whole height of the plane on its way to the header at the left. It does pass under the op amp. For the full 10 mA budget, a resistance model of both pours puts the ground points of the op amp within 4.9 µV of each other. The outputs carry 1.35 V RMS or more, so that is below −108 dB. The model covers steady current only. Digital leakage into the outputs has to be measured on a real board.
+
+## Power cable: the key should face the jacks
+
+The header has no shroud. A plug that sits one row off can short or reverse a supply. The rear is marked `-12 V RED STRIPE` at the bottom, `+12 V` at the top and `1` at pin 1.
+
+| Key direction | Result |
+| --- | --- |
+| Toward the jacks (recommended) | The socket ends 0.17 mm inside the module's own space, 0.02 mm with its tolerance. The key stays 1.39 mm beside the jack terminals and 0.60 mm above their height, 0.29 mm worst case. |
+| Away from the jacks | The key reaches 0.83 mm into the space of the module at the left. Avoid it. |
+
+The key side depends on how the cable was crimped, so check it before you build one in. If the jacks also sit fully to the left in their bores, the socket can reach 0.41 mm past the slot.
+
+## 8HP is the smallest width, and a shrouded header needs 9HP
+
+| Width | Drawn clearances | No clearance at all | With a shrouded header |
+| --- | --- | --- | --- |
+| 6HP | 10.27 mm short | 5.75 mm short | 14.03 mm short |
+| 7HP | 5.05 mm short | 0.53 mm short | 8.81 mm short |
+| **8HP** | **0.03 mm spare** | 4.55 mm spare | 3.73 mm short |
+| 9HP | 5.12 mm spare | 9.63 mm spare | 1.35 mm spare |
+
+The drawn row includes the cable socket and room to solder the jack terminals. A shroud cannot stand over those terminals, so it needs its full 8.9 mm. The study covers this jack pattern only.
+
+## Digital checks pass
+
+KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences from the schematic. A fresh build reproduces every committed file. Three rules are relaxed: jack courtyards, which the fit checks replace; silkscreen clipping of the header and chip socket outlines; and one thermal spoke instead of two where a jack ground pad has little room on one face.
+
+| Clearance | Nominal, mm | Worst, mm |
+| --- | --- | --- |
+| Jack body to jack body | 1.00 | 0.70 |
+| Header solder pad to jack body, front | 0.25 | 0.10 |
+| Header insulator to jack terminal hole, rear | 0.235 | 0.085 |
+| Chip socket pad to jack body, front | 0.67 | 0.52 |
+| Chip socket body to jack solder pad, rear | 0.215 | 0.065 |
+| Chip socket to cable socket | 22.77 | 22.47 |
+| Socket face above the parts around the chip, in height | 2.80 | 2.65 |
+| Jack body to board edge, top and bottom | 0.25 | 0.00 |
+| Board to rail lip, jacks centred | 0.45 | 0.25 |
+| Plug to plug, Ø8 mm | 2.00 | 1.40 |
+| Plug to plug, Ø10 mm | 0.00 | −0.60 |
+| Thread left in front of the nut, 1.6 mm FR-4 panel | 1.80 | 1.39 |
+| Thread left in front of the nut, 2.0 mm aluminium panel | 1.40 | 1.05 |
+
+All 49 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-noise-1u/test/fit-report.md`.
+
+## Before you build
+
+- **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
+- **Trial sizes:** nut, washer, plug, screw head, cable bend and NOISE2 body sizes have no supplier source.
+- **Centre the jacks** before you tighten the nuts. Pushed fully to one side, the board can touch a rail lip or pass the panel edge.
+- **Solder order:** rear surface-mount parts, then the header and the chip socket from the front, then the jacks. The tip pads of J2 and J4 end 0.2 mm from the chip socket, so solder them from the side that faces the jacks.
+- **NOISE2 goes in last,** after a [check of the 5 V supply](/docs/project/how-to-use/#fit-the-noise2-chip-last).
+- **Do not patch a supply voltage into an output.** A hard external ±12 V can put about 0.55 W into a 0.25 W resistor. A short to ground is safe.
