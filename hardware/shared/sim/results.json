@@ -1,0 +1,126 @@
+{
+  "circuit_sha256": "87c63f61798325ec0740c2d4c166618a4287f7f03980f8077204be5b2f0c56a8",
+  "ngspice": "42",
+  "model": {
+    "part": "OPA4197IPWR (the model covers OPAx197)",
+    "title": "TI OPAx197 PSpice Model (Rev. D), Final 1.3",
+    "url": "https://www.ti.com/lit/zip/SBOMA34",
+    "zip_sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5",
+    "file": "OPAx197.LIB",
+    "file_sha256": "fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5"
+  },
+  "generator": "noise.py, seed 20261223, 1048576 samples of 10 us",
+  "model_note": "The noise generators inside the op amp model are removed for convergence. Schottky diodes are a data-sheet fit. 25 C, typical op amp.",
+  "gates": {
+    "RMS, 20 Hz to 20 kHz, nominal values": {
+      "limit": "WHITE 2.6 to 3.2 V; PINK, BLUE, BROWN 1.3 to 1.7 V",
+      "result": "WHITE 2.87 V, PINK 1.54 V, BLUE 1.35 V, BROWN 1.54 V",
+      "status": "PASS"
+    },
+    "RMS over part tolerances and +5 V of 4.75 to 5.25 V": {
+      "limit": "within 1.5 dB of nominal",
+      "result": "WHITE -0.59 to +0.57 dB, PINK -0.57 to +0.55 dB, BLUE -1.08 to +1.04 dB, BROWN -1.01 to +1.00 dB",
+      "status": "PASS",
+      "note": "Worst corner of every part at once. Capacitor change with voltage is not included."
+    },
+    "Slope, 100 Hz to 10 kHz, per octave": {
+      "limit": "WHITE 0, PINK -3, BLUE +3, BROWN -6, each within 0.5 dB",
+      "result": "WHITE -0.02 dB, PINK -3.10 dB, BLUE +2.86 dB, BROWN -6.03 dB",
+      "status": "PASS"
+    },
+    "DC at each output, calculated, 25 C": {
+      "limit": "2 mV or less",
+      "result": "WHITE 1.29 mV, PINK 1.96 mV, BLUE 0.10 mV, BROWN 0.12 mV",
+      "status": "PASS",
+      "note": "Op amp offset, bias current and the insulation resistance limits of the capacitors, all added."
+    },
+    "Clipping at 11.4 V bus rails": {
+      "limit": "under 0.01 % of samples on every output",
+      "result": "WHITE 0.0000 %, PINK 0.0000 %, BLUE 0.0000 %, BROWN 0.0000 %",
+      "status": "PASS",
+      "clip_level": "10.5 V: supply at the op amp 11.02 / -11.14 V, minus 0.5 V of output swing"
+    },
+    "Response of the simulated amplifiers against the ideal ones": {
+      "limit": "within 0.1 dB, 20 Hz to 20 kHz",
+      "result": "0.026 dB",
+      "status": "PASS"
+    },
+    "Loop phase margin, each amplifier, 0 to 10 nF at its jack": {
+      "limit": "45 degrees or more",
+      "result": "64.0 degrees",
+      "status": "PASS",
+      "worst": "BROWN, 0 nF, crossover 10.00 MHz"
+    },
+    "One jack shorted to GND": {
+      "limit": "others change by less than 0.1 dB; 1 k below 0.25 W",
+      "result": "0.0048 dB; 13 mW, 152 mW if the output stood at the rail",
+      "status": "PASS"
+    },
+    "+5 V at 10 mA and 11.4 V bus": {
+      "limit": "regulator input 7 V or more",
+      "result": "9.42 V",
+      "status": "PASS",
+      "note": "10 mA for the chip and 6 mA for the regulator. At a 12.6 V bus the regulator turns 120 mW into heat, 14 K above the air."
+    }
+  },
+  "report": {
+    "99.9 % of samples within (V)": {
+      "WHITE": 5.1,
+      "PINK": 5.8,
+      "BLUE": 5.4,
+      "BROWN": 6.7
+    },
+    "largest sample in 10.5 s (V)": {
+      "WHITE": 5.2,
+      "PINK": 7.7,
+      "BLUE": 5.7,
+      "BROWN": 8.1
+    },
+    "RMS without band limit (V)": {
+      "WHITE": 3.61,
+      "PINK": 1.84,
+      "BLUE": 1.96,
+      "BROWN": 2.07
+    },
+    "phase margin (degrees) by cable": {
+      "WHITE": {
+        "0 nF": 67.1,
+        "0.1 nF": 70.6,
+        "0.33 nF": 70.1,
+        "1 nF": 70.2,
+        "3.3 nF": 70.2,
+        "10 nF": 70.2
+      },
+      "PINK": {
+        "0 nF": 67.2,
+        "0.1 nF": 70.7,
+        "0.33 nF": 70.2,
+        "1 nF": 70.3,
+        "3.3 nF": 70.3,
+        "10 nF": 70.3
+      },
+      "BLUE": {
+        "0 nF": 67.9,
+        "0.1 nF": 71.5,
+        "0.33 nF": 71.0,
+        "1 nF": 71.0,
+        "3.3 nF": 71.0,
+        "10 nF": 71.0
+      },
+      "BROWN": {
+        "0 nF": 64.0,
+        "0.1 nF": 66.8,
+        "0.33 nF": 66.9,
+        "1 nF": 66.9,
+        "3.3 nF": 66.9,
+        "10 nF": 66.9
+      }
+    },
+    "supply current at 12 V (mA)": {
+      "+12 V, no signal, op amp model typical": 20.3,
+      "-12 V, no signal, op amp model typical": 4.1,
+      "+12 V, budget: data sheet maxima and 10 mA for the chip": 22.0,
+      "-12 V, budget": 6.0
+    }
+  }
+}
