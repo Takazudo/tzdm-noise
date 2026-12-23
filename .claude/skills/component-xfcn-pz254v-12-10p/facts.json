@@ -116,7 +116,7 @@
       "class": "PROJECT_STATE",
       "value": "Doepfer 10-pin module bus rows bottom to top -12V, GND, GND, GND, +12V; with the ribbon stripe on pin 1 this is pins 1-2 NEG_RAW, 3-8 GND, 9-10 POS_RAW. The header is unkeyed: the stripe must be aligned by the board marking, and a reversed cable is blocked by the series Schottkys D1/D2.",
       "unit": "NONE",
-      "conditions": "Stripe-to-pin-1 convention and board silk need a mated check.",
+      "conditions": "Stripe-to-pin-1 convention, pin-1 marking and key orientation need a mated check with a real Eurorack cable.",
       "locator": "Figure bus connectors of A-100 modules, 10 pin version",
       "provenance": "REFERENCE-DESIGN",
       "verdict": "NEEDS BENCH",
