@@ -27,15 +27,16 @@ import tempfile
 import urllib.request
 import zipfile
 
-import numpy as np
-
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE.parent / 'gen'), str(HERE)]
-import noise  # noqa: E402
 import spec  # noqa: E402
 from verify import NOISE as CHIP, OPA, OPA_VM, OPA_VP, REG  # noqa: E402
+
+if '--check' not in sys.argv:  # the offline check runs in CI without numpy
+    import numpy as np
+    import noise
 
 VARIANT = 'tzdm-noise-1u'
 RESULTS = HERE / 'results.json'
@@ -76,8 +77,11 @@ def model() -> Path:
     if not zipped.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(MODEL['url'], headers={'User-Agent': 'Mozilla/5.0'})
-        zipped.write_bytes(urllib.request.urlopen(request, timeout=60).read())
-    data = zipped.read_bytes()
+        data = urllib.request.urlopen(request, timeout=60).read()
+        if sha(data) == MODEL['zip_sha256']:
+            zipped.write_bytes(data)
+    else:
+        data = zipped.read_bytes()
     if sha(data) != MODEL['zip_sha256']:
         raise SystemExit('NOT RUN: the TI model archive differs from the recorded hash; review the new revision')
     text = zipfile.ZipFile(io.BytesIO(data)).read(MODEL['file'])

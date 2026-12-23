@@ -1,5 +1,5 @@
 {
-  "circuit_sha256": "87c63f61798325ec0740c2d4c166618a4287f7f03980f8077204be5b2f0c56a8",
+  "circuit_sha256": "ef7a4a228bd938a75f9bca55b313003aae387c2464cac318ee85647d461936a3",
   "ngspice": "42",
   "model": {
     "part": "OPA4197IPWR (the model covers OPAx197)",
