@@ -33,3 +33,22 @@ The outputs are protected against a short to ground, not against a hard external
 3. Push the chip in with its notch on the side of the socket's notch.
 
 If the module stays silent after a very short power dip, switch it off for a few seconds. The chip has no brown-out reset, and this case has not been tested.
+
+## Test a new board outside the case first
+
+Use a bench supply with a current limit. Stop at the first step that fails.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Shorts, no power | Measure P1 pins 1 and 9 to ground, and VCC, VEE and +5 V to ground at their 10 µF capacitors | No short |
+| 2. Rails, no chip | Set ±12 V, limit 50 mA. Measure VCC and VEE at the 10 µF capacitors | At least 11.4 V each way |
+| 3. 5 V supply, no chip | Measure pin 1 of the socket against pin 8 | 4.75 to 5.25 V |
+| 4. Quiet outputs, no chip | Measure DC at all four jacks | Within about 2 mV of 0 V |
+| 5. Chip current | Switch off, fit NOISE2, switch on and read both rails | 22 mA or less at +12 V, 6 mA or less at −12 V |
+| 6. Levels | Measure each output with a true RMS meter or a recording | About 2.9, 1.5, 1.35 and 1.5 V RMS, 20 Hz to 20 kHz |
+| 7. Colour | Look at each output with a spectrum analyser | Slopes of 0, −3, +3 and −6 dB per octave |
+| 8. Clock leakage | Look for a peak near 100 kHz at the outputs and on the ±12 V rails | Write it down; no limit exists yet |
+| 9. Short | Short one output to ground | The others do not change |
+| 10. Restart | Switch the supply off and on, with gaps from 10 ms to 5 s | The noise returns every time |
+
+Steps 5, 8 and 10 answer the open questions about the chip.

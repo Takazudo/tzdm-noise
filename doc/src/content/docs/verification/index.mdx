@@ -47,6 +47,16 @@ TI does not allow its model to be redistributed. The script downloads it and che
 
 Deliberately broken copies, such as swapped supply pins, a reversed diode, exchanged outputs or a missing capacitor, must be rejected.
 
+## Both boards pass design rules and fit checks
+
+| Check | 1U | 3U |
+| --- | --- | --- |
+| Design rules, schematic parity and unconnected items | 0 findings | 0 findings |
+| Fresh build against the committed files | identical | identical |
+| Fit of bodies, terminals, chip, cable and neighbours, with tolerances | [passes](/docs/project/tzdm-noise-1u/#digital-checks-pass) | [passes](/docs/project/tzdm-noise-3u/#digital-checks-pass) |
+
+Each board also has its own deliberate faults that the checks must reject. The fit checks use drawing sizes and some trial sizes, so they do not prove that real parts fit.
+
 `bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
 
 ## Physical checks: NOT RUN

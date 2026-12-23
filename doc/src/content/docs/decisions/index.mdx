@@ -17,8 +17,9 @@ sidebar_position: 1
 | 100 pF in the PINK stage, not the planned 180 pF | 180 pF took too much treble from BLUE, which then fell to 1.27 V RMS |
 | 5 V supply on its own sheet | Another tzdm module can take it over unchanged |
 | UA78L05ACDR regulator | Made by TI with a full data sheet, stable without special capacitors, in stock |
-| 1U at 8HP with a header without a shroud | A shrouded header needs 9HP by calculation, because its body cannot stand over the jack terminals |
-| 3U at 3HP with a shrouded header | The taller board has room for it |
+| 1U at 8HP with a header without a shroud | 8HP is the [smallest width](/docs/project/tzdm-noise-1u/#8hp-is-the-smallest-width-and-a-shrouded-header-needs-9hp). A shrouded header needs 9HP, because its body cannot stand over the jack terminals |
+| 3U at 3HP with a shrouded header | The header stands below the jacks, so there is room for it. [2HP is too narrow](/docs/project/tzdm-noise-3u/#2hp-is-too-narrow-for-the-chip-socket) |
+| Two copper layers | Both boards route with a ground pour on each side and no design-rule finding |
 | All surface-mount parts on the rear | One assembly side, and the jacks keep the front |
 | Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
 | Mechanical panels without artwork | The panel design is planned separately, across several modules |

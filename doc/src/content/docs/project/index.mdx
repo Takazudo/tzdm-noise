@@ -6,25 +6,32 @@ sidebar_position: 1
 
 Takazudo Modular (tzdm) noise source. Four outputs give white, pink, blue and brown noise at the same time. There is nothing to set: no inputs, no knobs, no trimmers.
 
-**The circuit is designed and simulated. The boards are work in progress.** Nothing is ordered, built or measured.
+The digital design of both variants is complete. **Physical hold:** nothing is ordered, built or measured.
 
 ## Four colours, from hiss to rumble
 
-| Output | Sound | Slope | RMS | Peaks |
+| Output | Sound | dB | V RMS | V peak |
 | --- | --- | --- | --- | --- |
-| WHITE (J1) | Bright hiss | 0 dB | 2.9 V | ±5 V |
-| PINK (J2) | Balanced, like a waterfall | −3 dB | 1.5 V | ±6 V |
-| BLUE (J3) | Thin and sharp | +3 dB | 1.35 V | ±5.5 V |
-| BROWN (J4) | Deep rumble, like distant thunder | −6 dB | 1.5 V | ±7 V |
+| WHITE (J1) | Bright hiss | 0 | 2.9 | ±5 |
+| PINK (J2) | Balanced, like a waterfall | −3 | 1.5 | ±6 |
+| BLUE (J3) | Thin and sharp | +3 | 1.35 | ±5.5 |
+| BROWN (J4) | Deep rumble, like distant thunder | −6 | 1.5 | ±7 |
 
-The slope is the level change per octave, and the RMS level covers 20 Hz to 20 kHz. All numbers are simulated. White is about 5 dB louder than the others because the design aims for similar peaks. The peak column holds for 99.9 % of the time; brown and pink go to about ±8 V now and then.
+The dB column is the level change per octave, and the RMS level covers 20 Hz to 20 kHz. All numbers are simulated. White is about 5 dB louder than the others because the design aims for similar peaks. The peak column holds for 99.9 % of the time; brown and pink go to about ±8 V now and then.
 
 ## Two variants, one circuit
 
 | | [tzdm-noise-1u](/docs/project/tzdm-noise-1u/) | [tzdm-noise-3u](/docs/project/tzdm-noise-3u/) |
 | --- | --- | --- |
-| Format | Intellijel 1U | Eurorack 3U |
+| Format and width | Intellijel 1U, 8HP | Eurorack 3U, 3HP |
+| Panel | 40.30 × 39.65 mm | 14.90 × 128.50 mm |
+| Board | 40.0 × 21.6 mm, 2 layers | 14.5 × 109.8 mm, 2 layers |
+| Depth behind the panel, with a power cable | About 39 mm | About 39 mm |
 | Power header | 10-pin, without a shroud | 10-pin, with a shroud |
+| Supply budget | 22 mA at +12 V, 6 mA at −12 V | the same |
+| Parts | [44 and a chip socket](/docs/project/tzdm-noise-1u/bom/) | [44 and a chip socket](/docs/project/tzdm-noise-3u/bom/) |
+
+The chip socket and the power header are soldered on the jack side, so neither can stand behind a jack. That sets the width of the 1U: the header, the jacks and the socket stand side by side. On the 3U they stand below each other.
 
 ## The noise chip comes from Electric Druid
 
@@ -32,4 +39,4 @@ The slope is the level change per octave, and the RMS level covers 20 Hz to 20 k
 
 Its program and schematic are published under CC BY-NC-SA 4.0, which excludes commercial use. This project links to them and copies neither. A bought, programmed chip is not affected.
 
-[How to use it](/docs/project/how-to-use/) covers patching and the power cable. [Next actions](/docs/project/next-actions/) lists what holds a prototype order.
+Read [how to use it](/docs/project/how-to-use/) before you connect power, and [next actions](/docs/project/next-actions/) before you order.
