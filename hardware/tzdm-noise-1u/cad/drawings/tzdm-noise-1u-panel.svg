@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="883" height="656.5" viewBox="0 0 88.3 65.65">
+<style>text{font:1.7px sans-serif;fill:#111}.mid{text-anchor:middle}.end{text-anchor:end}rect,circle,path{fill:none;stroke:#111;stroke-width:.15}.dim{stroke:#777;stroke-width:.08}</style>
+<rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
+<rect x="24" y="10" width="40.3" height="39.65"/>
+<circle cx="31.5" cy="13" r="1.6"/>
+<path d="M30.5 13h2M31.5 12v2"/>
+<path class="dim" d="M31.5 13H21"/>
+<text x="20.5" y="13.6" class="end">X 7.50  Y 3.000</text>
+<circle cx="56.9" cy="13" r="1.6"/>
+<path d="M55.9 13h2M56.9 12v2"/>
+<path class="dim" d="M56.9 13H67.3"/>
+<text x="67.8" y="13.6" class="">X 32.90  Y 3.000</text>
+<circle cx="31.5" cy="46.65" r="1.6"/>
+<path d="M30.5 46.65h2M31.5 45.65v2"/>
+<path class="dim" d="M31.5 46.65H21"/>
+<text x="20.5" y="47.25" class="end">X 7.50  Y 36.650</text>
+<circle cx="56.9" cy="46.65" r="1.6"/>
+<path d="M55.9 46.65h2M56.9 45.65v2"/>
+<path class="dim" d="M56.9 46.65H67.3"/>
+<text x="67.8" y="47.25" class="">X 32.90  Y 36.650</text>
+<circle cx="35.54" cy="23.775" r="3.3"/>
+<path d="M34.54 23.775h2M35.54 22.775v2"/>
+<text x="35.54" y="22.475" class="mid">J1</text>
+<path class="dim" d="M35.54 23.775H21"/>
+<text x="20.5" y="24.375" class="end">X 11.54  Y 13.775</text>
+<circle cx="47.74" cy="25.875" r="3.3"/>
+<path d="M46.74 25.875h2M47.74 24.875v2"/>
+<text x="47.74" y="24.575" class="mid">J2</text>
+<path class="dim" d="M47.74 25.875H67.3"/>
+<text x="67.8" y="26.475" class="">X 23.74  Y 15.875</text>
+<circle cx="35.54" cy="33.775" r="3.3"/>
+<path d="M34.54 33.775h2M35.54 32.775v2"/>
+<text x="35.54" y="32.475" class="mid">J3</text>
+<path class="dim" d="M35.54 33.775H21"/>
+<text x="20.5" y="34.375" class="end">X 11.54  Y 23.775</text>
+<circle cx="47.74" cy="35.875" r="3.3"/>
+<path d="M46.74 35.875h2M47.74 34.875v2"/>
+<text x="47.74" y="34.575" class="mid">J4</text>
+<path class="dim" d="M47.74 35.875H67.3"/>
+<text x="67.8" y="36.475" class="">X 23.74  Y 25.875</text>
+<text x="2" y="54.65">tzdm-noise-1u panel, front view, mm from the top-left corner</text>
+<text x="2" y="57.25">Outline 40.30 x 39.65</text>
+<text x="2" y="59.85">Jack bores 4 x dia 6.6, fixing holes 4 x dia 3.2</text>
+<text x="2" y="62.45">Review drawing. Physical hold: not for ordering.</text>
+</svg>
