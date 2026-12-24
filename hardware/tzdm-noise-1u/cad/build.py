@@ -51,8 +51,7 @@ def panel() -> None:
         raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     b = T.new_board(L.PANEL_T, f'{L.VARIANT} panel', L.REVISION)
     T.outline(b, 0, 0, L.PANEL_W, L.PANEL_H)
-    for i, (x, y) in enumerate(L.FIX, 1):
-        A.slot_on(b, f'H{i}', x, y, L.FIX_L, L.FIX_D)
+    A.screws_on(b, FACE)
     A.print_on(b, FACE)
     for ref, (x, y, _) in L.JACKS.items():
         T.npth(b, f'B_{ref}', x, y, L.JACK_BORE_D, ref)

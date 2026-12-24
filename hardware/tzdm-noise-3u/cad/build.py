@@ -69,8 +69,7 @@ def draw_panel():
     T.outline(panel, 0, 0, L.PANEL_W, L.PANEL_H)
     for ref, (x, y, _) in L.JACKS.items():
         T.npth(panel, f'B{ref[1:]}', x, y, L.JACK_BORE_D, ref)
-    for ref, (x, y) in L.FIX.items():
-        A.slot_on(panel, ref, x, y, L.FIX_L, L.FIX_D)
+    A.screws_on(panel, FACE)
     A.print_on(panel, FACE)
     return panel
 
