@@ -210,7 +210,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "panel:NPTH_5.70x3.20"
+	(footprint "panel:NPTH_5.20x3.20"
 		(layer "F.Cu")
 		(uuid "bbbdd1a1-7548-59ad-a27e-db4b47d2ae3b")
 		(at 111.395 103)
@@ -262,8 +262,8 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole oval
 			(at 0 0)
-			(size 5.7 3.2)
-			(drill oval 5.7 3.2)
+			(size 5.2 3.2)
+			(drill oval 5.2 3.2)
 			(layers "*.Cu" "*.Mask")
 			(thermal_bridge_angle 45)
 			(uuid "f2932b90-92d4-50ce-854f-22acd927af04")
@@ -329,7 +329,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "panel:NPTH_5.70x3.20"
+	(footprint "panel:NPTH_5.20x3.20"
 		(layer "F.Cu")
 		(uuid "23c71bf9-9642-529b-91ff-7f3a132bd6b9")
 		(at 103.505 225.5)
@@ -381,8 +381,8 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole oval
 			(at 0 0)
-			(size 5.7 3.2)
-			(drill oval 5.7 3.2)
+			(size 5.2 3.2)
+			(drill oval 5.2 3.2)
 			(layers "*.Cu" "*.Mask")
 			(thermal_bridge_angle 45)
 			(uuid "e5fde4c1-4d09-5b20-bd59-a559fd1cba09")

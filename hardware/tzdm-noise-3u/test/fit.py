@@ -179,15 +179,17 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     bores = [circle(*h) for h in d['bores'].values()]
     slots = [('rect', x - length / 2, y - width / 2, x + length / 2, y + width / 2) for x, y, length, width in d['fix'].values()]
     row('panel material beside a hole', min(inside(h, face) for h in bores), WEB_MIN, 'trial minimum 1.0')
+    row('screw slots where the layout has them (0.01 limit)', 0.01 - max(math.dist(d['fix'][r][:2], at) for r, at in L.FIX.items()), 0.0, 'none')
     row('panel material beside a screw slot', min(inside(s, face) for s in slots), SLOT_WEB_MIN + BORE_TOL / 2, 'trial minimum 0.5 at the round end of the slot')
     row('panel material between holes', min(G.clearance(a, b) for i, a in enumerate(bores + slots) for b in (bores + slots)[:i]), WEB_MIN, 'trial minimum 1.0')
 
     heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
+    slid = [circle(x + k, y, SCREW_HEAD_D) for x, y, length, _ in d['fix'].values() for k in ((3.0 - length) / 2, 0, (length - 3.0) / 2)]  # both ends of the slot too
     nuts = [circle(x, y, G.P['nut_d']) for x, y, _ in d['jacks'].values()]
     plugs = {w: [circle(x, y, w) for x, y, _ in d['jacks'].values()] for w in (PLUG_D, PLUG_D_WIDE)}
     row('screw head inside the panel sides', min(min(s[1] - 3 - face[1], face[3] - s[1] - 3) for s in heads), AXIS_ERR, 'position 0.10')
     row('nut inside the panel sides', min(min(n[1] - 4 - face[1], face[3] - n[1] - 4) for n in nuts), AXIS_ERR, 'position 0.10')
-    row('screw head to a nut or 8 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
+    row('screw head to a nut or 8 mm plug', min(G.clearance(a, b) for a in slid for b in nuts + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
     column = lambda w: min(G.clearance(a, b) for i, a in enumerate(plugs[w]) for b in plugs[w][:i])
     beside = lambda w: SLOT - w  # the same jacks in a second module next to this one
     row('8 mm plug to the next plug in the column', column(PLUG_D), PLUG_ALLOW, 'trial 0.6')
@@ -314,7 +316,8 @@ MUTATIONS = {
     'a panel wider than 3HP': ('panel width', lambda d: _set(d, 'face', x1=15.3)),
     'a shifted panel hole': ('panel hole centre', lambda d: d['bores'].update(J3=(7.5, *d['bores']['J3'][1:]))),
     'a small panel hole': ('jack thread', lambda d: d['bores'].update(J3=(*d['bores']['J3'][:2], 6.2))),
-    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.2)),
+    'a shifted screw slot': ('screw slots where', lambda d: _slot(d, 'H1', dx=-0.1)),
+    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.4)),
     'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
     'plugs that touch in the column': ('8 mm plug to the next plug', lambda d: _move(d, 'J2', dy=-5.5)),
     'a chip socket behind a jack': ('chip socket pad copper to a jack body', lambda d: _shift(d, 'U1', dy=-18.0)),

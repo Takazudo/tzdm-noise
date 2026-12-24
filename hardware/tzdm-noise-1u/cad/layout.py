@@ -17,8 +17,8 @@ PANEL_W = 40.30           # 8HP in Doepfer's width table
 SLOT_W = 8 * HP
 # M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
 # Top right and bottom left; logo and name use the other two corners.
-FIX_L, FIX_D = 5.7, 3.2
-FIX = ((PANEL_W - 3.505, 3.0), (3.505, PANEL_H - 3.0))
+FIX_L, FIX_D, FIX_X = 10.28, 3.2, 6.045
+FIX = ((PANEL_W - FIX_X, 3.0), (FIX_X, PANEL_H - 3.0))
 
 BOARD_W, BOARD_H = 40.00, 21.60
 BOARD_X = (PANEL_W - BOARD_W) / 2
