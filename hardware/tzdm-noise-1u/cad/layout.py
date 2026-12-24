@@ -41,7 +41,7 @@ JACKS = {
     'J3': (_X[0], _Y + PITCH, 270.0),
     'J4': (_X[1], _Y + PITCH + STAGGER, 90.0),
 }
-JACK_BORE_D = 6.6         # thread dia 6 +/-0.15, as on tzdm-ao
+JACK_BORE_D = 7.0         # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 
 # Socket of NOISE2: as far right as its body allows. Pin 1 is the lower left pin, seen from the front.
 SOCKET_CX, SOCKET_CY = 35.02, 14.66
@@ -132,4 +132,4 @@ RULES = '''(rule "header outline clipped at a jack pad" (condition "A.memberOfFo
 '''
 
 BOARD_T = 1.6
-PANEL_T = 2.0             # black anodised aluminium
+PANEL_T = 1.5             # black anodised aluminium

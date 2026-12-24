@@ -10,9 +10,9 @@ Noise source for Intellijel 1U with four outputs: WHITE, PINK, BLUE and BROWN. I
 
 | Item | Value |
 | --- | --- |
-| Panel | 40.30 × 39.65 mm, 2.0 mm black anodised aluminium, white print |
+| Panel | 40.30 × 39.65 mm, 1.5 mm black anodised aluminium, white print |
 | Board | 40.0 × 21.6 mm, 2 layers, 1.6 mm |
-| Depth behind the panel | 20.6 mm to the top of the noise chip (trial height), 28.8 mm to the top of the cable socket, 38.8 mm with a trial cable bend (42.0 mm worst case) |
+| Depth behind the panel | 21.6 mm to the top of the noise chip (trial height), 29.8 mm to the top of the cable socket, 39.8 mm with a trial cable bend (43.0 mm worst case) |
 | Parts | 44 and one chip socket: four jacks on the front; the header, the socket and 38 surface-mount parts on the rear |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left, by the [rule for all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/#screw-holes) |
 | Power | Eurorack 10-pin, ±12 V |
@@ -98,7 +98,7 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 | Board to rail lip, jacks centred | 0.45 | 0.25 |
 | Plug to plug, Ø8 mm | 2.00 | 1.40 |
 | Plug to plug, Ø10 mm | 0.00 | −0.60 |
-| Thread left in front of the nut, 2.0 mm aluminium panel | 1.40 | 1.05 |
+| Thread left in front of the nut, 1.5 mm aluminium panel | 0.90 | 0.55 |
 
 All 49 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-noise-1u/test/fit-report.md`.
 
@@ -106,7 +106,7 @@ All 49 limited fit checks also reject a deliberately faulty design. The full tab
 
 - **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
 - **Trial sizes:** nut, washer, plug, screw head, cable bend and NOISE2 body sizes have no supplier source.
-- **Centre the jacks** before you tighten the nuts. Pushed fully to one side, the board can touch a rail lip or pass the panel edge.
-- **Solder order:** rear surface-mount parts, then the header and the chip socket from the front, then the jacks. The tip pads of J2 and J4 end 0.2 mm from the chip socket, so solder them from the side that faces the jacks.
+- **Centre the jacks** before you tighten the nuts. Pushed fully to one side, a jack body or the board can touch a rail lip or pass the panel edge.
+- **Assembly:** [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). The panel comes last, on boards with soldered jacks: [steps](/docs/project/how-to-use/).
 - **NOISE2 goes in last,** after a [check of the 5 V supply](/docs/project/how-to-use/#fit-the-noise2-chip-last).
 - **Do not patch a supply voltage into an output.** A hard external ±12 V can put about 0.55 W into a 0.25 W resistor. A short to ground is safe.

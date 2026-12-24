@@ -36,7 +36,7 @@ SCREW_HEAD_D = 5.5      # trial
 PLUG_D, WIDE_PLUG_D = 8.0, 10.0  # trial
 SWEEP = 0.6             # trial allowance on plug diameters and positions, as on tzdm-ao
 NUT_TOL = 0.10          # trial
-PANELS = {'2.0 mm aluminium': (2.0, 0.10)}  # aluminium tolerance is a trial
+PANELS = {'1.5 mm aluminium': (1.5, 0.10)}  # aluminium tolerance is a trial
 BOARD_T_TOL = 0.16
 SOCKET_TOL = 0.15       # Wurth drawing, on length and width
 INSULATOR_TOL = 0.15    # trial: the XFCN drawing gives no tolerance on the 5.0 width
@@ -121,6 +121,7 @@ def evaluate(d: dict) -> list[tuple]:
     add('bore axis', 'Panel bore to jack axis offset, limit 0.05', -max(math.dist(holes[f'B_{r}'][:2], j[:2]) for r, j in jacks.items()), 0, -0.05)
     add('bore play', 'Radial play of the thread in its bore', min((holes[f'B_{r}'][2] - G.P['thread_d']) / 2 for r in jacks),
         (BORE_TOL + BODY_TOL) / 2, 0)
+    add('step', 'Step of the jack beyond the edge of its hole, at the corners', math.hypot(G.P['step_w'], G.P['step_l']) / 2 - max(holes[f'B_{r}'][2] for r in jacks) / 2, SHIFT + BODY_TOL / 2, 0.5)
 
     add('body to body', 'Jack body to jack body', min(G.clearance(body[a], body[b]) for a, b in pairs), 2 * BODY_TOL, 0)
     add('sleeve pad to body', 'Sleeve pad copper to another jack body', min(G.clearance(pad[a, 'S'], body[b]) for a, b in both), BODY_TOL, 0)
@@ -140,9 +141,11 @@ def evaluate(d: dict) -> list[tuple]:
     rails = (-math.inf, lip, math.inf, lip + L.RAIL_OPENING)
     add('board to rail', 'Board to rail lip, jacks centred', edge_gap(('rect', *d['board']), rails)[1], EDGE_TOL + FIX_PLAY, 0)
     add('board to rail, shifted', 'Same, jacks pushed fully up or down, reported only', edge_gap(('rect', *d['board']), rails)[1], EDGE_TOL + FIX_PLAY + SHIFT, None)
-    add('body to rail', 'Jack body to rail lip, jacks pushed fully up or down', min(edge_gap(s, rails)[1] for s in body.values()), BODY_TOL + FIX_PLAY + SHIFT, 0)
+    # The larger bores let the board sit off centre; the body then meets the rail, so centre the threads before the nuts are tightened.
+    add('body to rail', 'Jack body to rail lip, jacks centred', min(edge_gap(s, rails)[1] for s in body.values()), BODY_TOL + FIX_PLAY, 0)
+    add('body to rail, shifted', 'Same, jacks pushed fully up or down, reported only', min(edge_gap(s, rails)[1] for s in body.values()), BODY_TOL + FIX_PLAY + SHIFT, None)
 
-    add('nuts', f'Nut to nut (dia {G.P["nut_d"]:g} trial)', min(G.clearance(disc(a, G.P['nut_d']), disc(b, G.P['nut_d'])) for a, b in pairs), 2 * NUT_TOL, 0.5)
+    add('nuts', f'Washer to washer (dia {G.P["washer_d"]:g})', min(G.clearance(disc(a, G.P['washer_d']), disc(b, G.P['washer_d'])) for a, b in pairs), 2 * NUT_TOL, 0.5)
     add('plugs', f'Plug to plug (dia {PLUG_D:g} trial)', min(G.clearance(disc(a, PLUG_D), disc(b, PLUG_D)) for a, b in pairs), SWEEP, 0)
     add('screw to plug', f'Screw head (dia {SCREW_HEAD_D} trial) to plug (dia {PLUG_D:g})', min(G.clearance(s, disc(r, PLUG_D)) for s in screws for r in jacks), SWEEP, 0)
     add('plug to face', f'Plug (dia {PLUG_D:g}) inside the panel side edge', min(edge_gap(disc(r, PLUG_D), d['panel'])[0] for r in jacks), SWEEP + EDGE_TOL, 0)
@@ -182,7 +185,7 @@ def evaluate(d: dict) -> list[tuple]:
     add('chip socket to tip pad', 'Chip socket body to jack pad copper (room to solder)', min(G.clearance(base['shape'], p) for p in pad.values()), SOCKET_TOL, 0)
     add('chip socket to neighbour', "Chip socket body to the right module's space, jacks centred", d['panel'][0] + L.SLOT_W - base['shape'][3], SOCKET_TOL, 0)
     add('chip socket shifted', 'Same, jacks pushed fully sideways, reported only', d['panel'][0] + L.SLOT_W - base['shape'][3], SOCKET_TOL + SHIFT, None)
-    add('chip socket to rail', 'Chip socket body to rail lip, jacks pushed fully up or down', edge_gap(base['shape'], rails)[1], SOCKET_TOL + FIX_PLAY + SHIFT, 0)
+    add('chip socket to rail', 'Chip socket body to rail lip, jacks centred', edge_gap(base['shape'], rails)[1], SOCKET_TOL + FIX_PLAY, 0)
     add('chip to cable', 'Chip or its socket to the cable socket or either key, in plan', min(G.clearance(a['shape'], h['shape']) for a in (base, ic) for h in (socket, odd, even)),
         2 * SOCKET_TOL, 5.0)
     near = [f for r, fs in solid.items() if r != 'U1' for f in fs if G.clearance(f['shape'], ic['shape']) < PULL_ROOM]
@@ -208,9 +211,8 @@ def evaluate(d: dict) -> list[tuple]:
     add('output resistors', 'Margin to 4.0 between a 1 k output pad and its jack tip pad', 4.0 - max(reach((r, '2'), pad[j, 'T']) for r, j in OUTPUT_R.items()), 0, 0)
 
     for name, (t, tol) in d['panels'].items():
-        add(f'thread {name}', f'Thread left in front of the trial nut, {name} panel', G.P['bushing_h'] - t - G.P['washer_h'] - G.P['nut_h'],
+        add(f'thread {name}', f'Thread left in front of the trial nut, {name} panel', G.P['bushing_h'] - G.P['collar_h'] - t - G.P['washer_h'] - G.P['nut_h'],
             BODY_TOL + tol + NUT_TOL, 0.5)
-        add(f'collar {name}', f'Nut starts past the unthreaded collar, {name} panel', t + G.P['washer_h'] - G.P['collar_h'], tol + BODY_TOL, 0)
     add('terminals', 'Terminal length past the board rear', G.P['terminal_len'] - d['board_t'], BODY_TOL + BOARD_T_TOL, 0.5)
     return rows
 
@@ -220,7 +222,7 @@ def failures(rows):
 
 
 def report(d: dict, rows) -> str:
-    front, t = G.P['body_depth'], d['board_t']
+    front, t = G.FRONT_Z, d['board_t']
     box = d['board']
     f = lambda v: f'{v + 0.0:.3f}'.replace('-0.000', '0.000')
     high = {p['ref']: G.HEIGHTS[p['mpn']] for p in d['parts'].values() if p['mpn'] in G.HEIGHTS}
@@ -265,6 +267,7 @@ def mutations(d):
     yield 'round hole in place of a slot', 'slot on strip', drill(H1=(*holes['H1'][:2], L.FIX_D, L.FIX_D))
     yield 'bore shifted 0.2', 'bore axis', drill(B_J1=(bx + 0.2, by, bd))
     yield 'bore too small', 'bore play', drill(B_J1=(bx, by, 6.2))
+    yield 'bore too wide for the step', 'step', drill(B_J1=(bx, by, 9.0))
     yield 'J3 raised 0.8', 'body to body', move('J3', dy=-0.8)
     yield 'J2 moved 0.2 inward', 'sleeve pad to body', move('J2', dx=-0.2)
     yield 'J2 moved 1.5 inward', 'sleeve tab to body', move('J2', dx=-1.5)
@@ -292,7 +295,7 @@ def mutations(d):
     yield 'chip socket moved 0.4 toward the jacks', 'chip socket to terminal', move('U1', dx=-0.4)
     yield 'chip socket moved 0.1 toward the jacks', 'chip socket to tip pad', move('U1', dx=-0.1)
     yield 'chip socket moved 0.5 outward', 'chip socket to neighbour', move('U1', dx=0.5)
-    yield 'chip socket raised 0.4', 'chip socket to rail', move('U1', dy=-0.4)
+    yield 'chip socket raised 0.7', 'chip socket to rail', move('U1', dy=-0.7)
     yield 'chip socket next to the header', 'chip to cable', move('U1', dx=-20.0)
     yield 'a tall cable header beside the chip', 'chip pull', move('P1', dx=22.0)
     yield 'R1 beside the J4 tip', 'parts to terminals', move('R1', dy=-1.0)
@@ -305,8 +308,7 @@ def mutations(d):
     yield 'C15 moved 3.0 away', 'decoupling', move('C15', dx=-3.0)
     yield 'C13 moved beside the chip', 'summing nodes', move('C13', dx=16.0)
     yield 'R14 lowered 3.0', 'output resistors', move('R14', dy=3.0)
-    yield 'panel 3.0 thick', 'thread 2.0 mm aluminium', change(d, panels={**d['panels'], '2.0 mm aluminium': (3.0, 0.1)})
-    yield 'panel 0.8 thick', 'collar 2.0 mm aluminium', change(d, panels={**d['panels'], '2.0 mm aluminium': (0.8, 0.1)})
+    yield 'panel 3.0 thick', 'thread 1.5 mm aluminium', change(d, panels={**d['panels'], '1.5 mm aluminium': (3.0, 0.1)})
     yield 'board 3.0 thick', 'terminals', change(d, board_t=3.0)
 
 

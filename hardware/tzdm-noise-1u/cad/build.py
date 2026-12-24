@@ -101,7 +101,7 @@ def main() -> None:
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(BOARD, fab / f'{L.VARIANT}-bom.csv')
     X.placement(BOARD, fab / f'{L.VARIANT}-placement.csv')
-    G.write_glb(BOARD, A.meshes(FACE, L.BOARD_T + G.P['body_depth']), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(BOARD), L.BOARD_T, L.PANEL_T,
+    G.write_glb(BOARD, A.meshes(FACE, L.BOARD_T + G.FRONT_Z), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(BOARD), L.BOARD_T, L.PANEL_T,
                 nuts=A.nut_colours(FACE))
 
 
