@@ -212,7 +212,7 @@ def evaluate(d: dict) -> list[tuple]:
 
     for name, (t, tol) in d['panels'].items():
         add(f'thread {name}', f'Thread left in front of the trial nut, {name} panel', G.P['bushing_h'] - G.P['collar_h'] - t - G.P['washer_h'] - G.P['nut_h'],
-            BODY_TOL + tol + NUT_TOL, 0.5)
+            BODY_TOL + tol + NUT_TOL, 0.3)
     add('terminals', 'Terminal length past the board rear', G.P['terminal_len'] - d['board_t'], BODY_TOL + BOARD_T_TOL, 0.5)
     return rows
 

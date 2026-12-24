@@ -71,7 +71,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). Buy the programmed NOISE2 chip from Electric Druid and push it into the socket last, [after a check of the 5 V supply](/docs/project/how-to-use/#fit-the-noise2-chip-last). Each jack needs an M6 × 0.5 nut and a washer of 9 mm at most. The nut size has no source yet. The list also needs one board, one panel and the rack screws for your case.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). Buy the programmed NOISE2 chip from Electric Druid and push it into the socket last, [after a check of the 5 V supply](/docs/project/how-to-use/#fit-the-noise2-chip-last). Each jack needs an M6 × 0.5 nut and a [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The nut size has no source yet. The list also needs one board, one panel and the rack screws for your case.
 '''
 
 

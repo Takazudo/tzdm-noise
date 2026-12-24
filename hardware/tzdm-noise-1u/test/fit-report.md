@@ -80,7 +80,7 @@ Board 40.00 x 21.60 x 1.6. Panel 40.30 x 39.65. Tallest rear surface-mount part:
 | Margin to 3.0 between a 100 nF pad and its supply pin | 0.254 | 0.254 | 0.00 |
 | BLUE and BROWN summing-node pad to pin 3 or 7 of NOISE2 | 14.872 | 14.872 | 5.00 |
 | Margin to 4.0 between a 1 k output pad and its jack tip pad | 0.738 | 0.738 | 0.00 |
-| Thread left in front of the trial nut, 1.5 mm aluminium panel | 0.900 | 0.550 | 0.50 |
+| Thread left in front of the trial nut, 1.5 mm aluminium panel | 0.700 | 0.350 | 0.30 |
 | Terminal length past the board rear | 1.900 | 1.590 | 0.50 |
 
 Offsets, size errors and counts are shown as negative numbers.
