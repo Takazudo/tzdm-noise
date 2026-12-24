@@ -13,7 +13,7 @@ JACK_FP = 'Jack_3.5mm_QingPu_WQP518MA'
 PLAIN_FP, SHROUDED_FP = 'PinHeader_2x05_P2.54mm_Vertical', 'IDC-Header_2x05_XUNPU_Vertical'
 SOCKET_FP = 'DIP-8_Socket_CONNFLY_DS1001_W7.62mm'
 HEADER_FPS = (PLAIN_FP, SHROUDED_FP)
-THROUGH_HOLE = (JACK_FP, SOCKET_FP, *HEADER_FPS)       # soldered by hand, not in the placement file
+THROUGH_HOLE = (JACK_FP, SOCKET_FP, *HEADER_FPS)       # their pads go through the board
 GND, VCC, VEE, P5V = 'GND', 'VCC', 'VEE', '+5V'
 GLOBAL = (GND, VCC, VEE, P5V)
 JACKS = {'J1': 'WHITE', 'J2': 'PINK', 'J3': 'BLUE', 'J4': 'BROWN'}
@@ -46,6 +46,7 @@ LINES = {
 # Bought parts without a footprint of their own: {reference: fields}. The socket is what the footprint of U1 is drawn for.
 EXTRAS = {'XU1': {'value': 'DIP-8 socket', 'MPN': 'DS1001-01-08BT1NSF6X-JKB', 'Manufacturer': 'CONNFLY', 'LCSC': 'C72129',
                   'Role': 'socket of U1, soldered to the U1 footprint'}}
+PLUGGED_IN = {'U1': 'XU1'}                                # {chip that is pushed in last: its soldered socket}
 
 
 def _part(kind: str, ordinal: int, column: float, row: float, pins: dict[str, str | None], role: str, unit: int = 1) -> Part:

@@ -97,8 +97,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     X.bom(pcb, out / 'bom.csv')
     assert 'XU1,1,' in (out / 'bom.csv').read_text(), 'the chip socket is missing from the parts list'
     X.placement(pcb, out / 'placement.csv')
-    listed = {row.split(',')[0] for row in (out / 'placement.csv').read_text().splitlines()[1:]}
-    assert listed == {r for r in kinds if r[0] not in 'JP' and r != 'U1'}, 'the placement file does not list exactly the surface-mount parts'
+    X.check_placement(pcb, out / 'bom.csv', out / 'placement.csv')
     X.assembly_drawing(pcb, out / 'assembly.svg', variant)
     X.layer_svg(pcb, out / 'rear.svg', 'B.Cu,B.Silkscreen,Edge.Cuts', mirror=True)
     X.render(pcb, out / 'rear.png', 'bottom', 600, 900)
