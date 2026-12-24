@@ -186,7 +186,7 @@
       "step_sha256": "19b9b2166b135541d1becff84430790f016da306c8a8b90f925b2e66d0bbaee5"
     },
     "tzdm-noise.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
-      "sha256": "3175bc64aadd7ba5edb0d4dccf5c01e939f84abcef75c90c3e545caf4c93cfde",
+      "sha256": "efa0553ed190ae68a7569a9b7a22410fc3c1272a6b01404acc505b47a265ae58",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-noise.pretty/DIP-8_Socket_CONNFLY_DS1001_W7.62mm.kicad_mod": {

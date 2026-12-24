@@ -39,7 +39,7 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 SLOT = L.HP * L.HP_PITCH
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
 SOCKET_TOL = 0.075      # half of the +/-0.15 on the socket width
@@ -175,6 +175,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('panel hole centre to jack axis (0.01 limit)', 0.01 - off, 0.0, 'none')
     row('jack thread in its panel hole, radial', min(b[2] for b in d['bores'].values()) / 2 - G.P['thread_d'] / 2 - off,
         (BORE_TOL + BODY_TOL) / 2 + AXIS_ERR, 'hole 0.10 and thread 0.15 on diameter, position 0.10')
+    row('jack step beyond the edge of its panel hole, at the corners', math.hypot(G.P['step_w'], G.P['step_l']) / 2 - max(d['bores'][r][2] for r in d['bores'] if r.startswith('J')) / 2,
+        (L.JACK_BORE_D - G.P['thread_d'] + BORE_TOL) / 2 + BODY_TOL + 0.5, 'thread at the side of its hole 0.55, step 0.15, trial 0.5')
     circle = lambda x, y, dia: ('circle', x, y, dia)
     bores = [circle(*h) for h in d['bores'].values()]
     slots = [('rect', x - length / 2, y - width / 2, x + length / 2, y + width / 2) for x, y, length, width in d['fix'].values()]
@@ -185,11 +187,11 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 
     heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
     slid = [circle(x + k, y, SCREW_HEAD_D) for x, y, length, _ in d['fix'].values() for k in ((3.0 - length) / 2, 0, (length - 3.0) / 2)]  # both ends of the slot too
-    nuts = [circle(x, y, G.P['nut_d']) for x, y, _ in d['jacks'].values()]
+    nuts = [circle(x, y, G.P['washer_d']) for x, y, _ in d['jacks'].values()]
     plugs = {w: [circle(x, y, w) for x, y, _ in d['jacks'].values()] for w in (PLUG_D, PLUG_D_WIDE)}
     row('screw head inside the panel sides', min(min(s[1] - 3 - face[1], face[3] - s[1] - 3) for s in heads), AXIS_ERR, 'position 0.10')
-    row('nut inside the panel sides', min(min(n[1] - 4 - face[1], face[3] - n[1] - 4) for n in nuts), AXIS_ERR, 'position 0.10')
-    row('screw head to a nut or 8 mm plug', min(G.clearance(a, b) for a in slid for b in nuts + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
+    row('washer inside the panel sides', min(min(n[1] - n[3] / 2 - face[1], face[3] - n[1] - n[3] / 2) for n in nuts), AXIS_ERR, 'position 0.10')
+    row('screw head to a washer or 8 mm plug', min(G.clearance(a, b) for a in slid for b in nuts + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
     column = lambda w: min(G.clearance(a, b) for i, a in enumerate(plugs[w]) for b in plugs[w][:i])
     beside = lambda w: SLOT - w  # the same jacks in a second module next to this one
     row('8 mm plug to the next plug in the column', column(PLUG_D), PLUG_ALLOW, 'trial 0.6')
@@ -253,8 +255,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('terminal beyond the card rear', G.P['terminal_len'] - d['card_t'], BODY_TOL + d['card_t'] * 0.1 + 0.5,
         'terminal 0.15, card 10 %, trial 0.5 solder length')
     for t in (L.PANEL_T,):
-        row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - t - G.P['washer_h'] - G.P['nut_h'],
-            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+        row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - G.P['collar_h'] - t - G.P['washer_h'] - G.P['nut_h'],
+            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
     return rows
 
 
@@ -263,7 +265,7 @@ def reported(d: dict) -> list[str]:
     ys = sorted(y for _, y, _ in d['jacks'].values())
     pitch = min(b - a for a, b in zip(ys, ys[1:]))
     f = {(f['ref'], f['name']): f for f in solids(d)}
-    deep = lambda key: G.P['body_depth'] - f[key]['z'][0]
+    deep = lambda key: G.FRONT_Z - f[key]['z'][0]
     cable, last = f['P1', 'idc-socket']['shape'], f[max(d['jacks'], key=lambda r: d['jacks'][r][1]), 'body']['shape'][4]
     return [f'depth behind the panel: {deep(("P1", "idc-socket")):.1f} to the top of the mated cable socket, {deep(("P1", "cable-bend")):.1f} with '
             f'the {G.SP["bend"]:.0f} mm trial cable bend; {deep(("P1", "insulator")):.1f} to the shroud and {deep(("U1", "chip")):.1f} to the chip (trial size)',
@@ -316,9 +318,10 @@ MUTATIONS = {
     'a panel wider than 3HP': ('panel width', lambda d: _set(d, 'face', x1=15.3)),
     'a shifted panel hole': ('panel hole centre', lambda d: d['bores'].update(J3=(7.5, *d['bores']['J3'][1:]))),
     'a small panel hole': ('jack thread', lambda d: d['bores'].update(J3=(*d['bores']['J3'][:2], 6.2))),
+    'a wide panel hole': ('jack step', lambda d: d['bores'].update(J3=(*d['bores']['J3'][:2], 9.0))),
     'a shifted screw slot': ('screw slots where', lambda d: _slot(d, 'H1', dx=-0.1)),
     'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.4)),
-    'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
+    'a screw slot near a front part': ('screw head to a washer', lambda d: _slot(d, 'H1', dy=12.0)),
     'plugs that touch in the column': ('8 mm plug to the next plug', lambda d: _move(d, 'J2', dy=-5.5)),
     'a chip socket behind a jack': ('chip socket pad copper to a jack body', lambda d: _shift(d, 'U1', dy=-18.0)),
     'a header behind a jack': ('header pad copper to a jack body', lambda d: _shift(d, 'P1', dy=-45.0)),

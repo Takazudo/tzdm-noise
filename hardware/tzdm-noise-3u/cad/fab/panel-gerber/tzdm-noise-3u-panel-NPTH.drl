@@ -8,7 +8,7 @@ METRIC
 ; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
 T1C3.200
 ; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
-T2C6.600
+T2C7.000
 %
 G90
 G05
