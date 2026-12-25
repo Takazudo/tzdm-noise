@@ -28,7 +28,7 @@ JACK_Y0 = 17.07
 JACK_PITCH = 13.90                  # 13.68 is the tightest; the parts below leave room for this much
 # reference: (x, y, KiCad rotation); rotation 0 has the sleeve pad up
 JACKS = {f'J{i + 1}': (JACK_X, round(JACK_Y0 + JACK_PITCH * i, 3), 0.0) for i in range(4)}
-TIP = 4.92                          # tip pad below the jack axis
+TIP = 4.5                           # tip pad below the jack axis
 
 SOCKET_X, SOCKET_Y = 5.63, 86.38    # middle of the NOISE2 socket, pin 1 at the top right
 HEADER_X, HEADER_Y = 4.98, 108.65   # middle of the power header, pins 1-2 (-12 V) at the bottom

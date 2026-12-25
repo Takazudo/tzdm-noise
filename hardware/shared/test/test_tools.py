@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def build(T, cad: Path, variant: str, fault: str = ''):
     placed, nets = T.spec.placed(variant), T.spec.nets(variant)
-    jacks = [r for r, p in placed.items() if p['MPN'] == 'WQP518MA']
+    jacks = [r for r, p in placed.items() if p['MPN'] == 'HYCW-PJ301CM-146B']
     rear = [r for r in placed if r not in jacks]
     positions = {r: (8.0, 10.0 + 16.0 * i, 0.0) for i, r in enumerate(jacks)}
     # Rear parts in columns beside the jacks, turned through all four directions.
@@ -82,7 +82,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     assert {r: p['mpn'] for r, p in placed.items()} == kinds, 'parts on the board differ from the specification'
     solids = [f for p in placed.values() for f in G.placed_features(p, 1.6, 1.6)]
     assert not G.conflicts(solids), G.conflicts(solids)
-    under = dict(placed['R13'], x=placed['J1']['x'], y=placed['J1']['y'] + 4.92)
+    under = dict(placed['R13'], x=placed['J1']['x'], y=placed['J1']['y'] + 4.5)
     if not any('terminal-T' in c for c in G.conflicts(G.placed_features(under, 1.6) + solids)):
         raise SystemExit(f'FAIL {variant}: a part under a jack terminal was not reported')
     for name in ('a.glb', 'b.glb'):
@@ -90,7 +90,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     glb = (out / 'a.glb').read_bytes()
     assert glb == (out / 'b.glb').read_bytes(), 'second model differs'
     nodes = {n.get('name', '') for n in json.loads(glb[20:20 + struct.unpack('<I', glb[12:16])[0]])['nodes']}
-    want = {f'{r}~body~front~derived' if p['mpn'] == 'WQP518MA' else f'{r}~insulator~rear~derived' if r[0] == 'P' else f'{r}~chip~rear~envelope' if p['mpn'] == 'NOISE2'
+    want = {f'{r}~body~front~derived' if p['mpn'] == 'HYCW-PJ301CM-146B' else f'{r}~insulator~rear~derived' if r[0] == 'P' else f'{r}~chip~rear~envelope' if p['mpn'] == 'NOISE2'
             else f'{r}~package~rear~family' for r, p in placed.items()} | {'XU1~socket~rear~envelope'}
     assert want <= nodes, f'missing from the model: {sorted(want - nodes)}'
     assert any('B_Paste' in f for f in X.gerbers(pcb, out / 'gerber')), 'no rear paste layer'

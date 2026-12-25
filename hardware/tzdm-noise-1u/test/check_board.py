@@ -68,7 +68,7 @@ FAULTS = {
     'the white track moved onto a ground pin of NOISE2': ('tracks.py', '(28.835, 13.39), (31.21, 13.39)', '(28.835, 13.39), (31.21, 11.0)', 'shorting_items'),
     'a reversed +12 V diode': ('layout.py', "'D1': (15.30, 10.90, 180.0)", "'D1': (15.30, 10.90, 0.0)", 'shorting_items'),
     'NOISE2 turned by half a turn': ('layout.py', '(SOCKET_CX - 3.81, SOCKET_CY + 3.81, 0.0)', '(SOCKET_CX + 3.81, SOCKET_CY - 3.81, 180.0)', 'shorting_items'),
-    'two overlapping rear parts': ('layout.py', "'C16': (23.00, 15.95", "'C16': (23.00, 15.40", 'courtyards_overlap'),
+    'two overlapping rear parts': ('layout.py', "'C16': (22.76, 15.95", "'C16': (22.76, 15.40", 'courtyards_overlap'),
     'a ground pour that misses most of the board': ('layout.py', 'POUR_INSET = 0.5', 'POUR_INSET = 9.0', '[GND]'),
     'a board 0.8 narrower on the right': ('layout.py', 'BOARD_X + BOARD_W, ', 'BOARD_X + BOARD_W - 0.8, ', 'copper_edge_clearance'),
 }

@@ -7,15 +7,24 @@
     "osc": {
       "repository": "https://github.com/Takazudo/tzdm-osc",
       "commit": "3aed1b98d102378028766a1818359b335164da22"
+    },
+    "central": {
+      "repository": "https://github.com/Takazudo/tzdm-central",
+      "commit": "70f7b1be24107650977f50a60f91b6d41b603843"
     }
   },
   "files": {
     "tzdm-noise.kicad_sym": {
-      "sha256": "d94108abe1fb194e1ddb09324928a7c94419c50ed0c0883c2f67d8ff0be55d8b",
+      "sha256": "d93be87a3ee349cf1df5227bcbfbf96e49453e3e14720a608e636e940436e43e",
       "repository": "ao",
       "from": "hardware/shared/lib/tzdm-ao.kicad_sym",
       "source_sha256": "46b79ca8fd4e133f3da3645b0ea382031167197139a16029744c04c0c6d2fca0",
-      "change": "selected symbols, library name; fuse, regulator and NOISE2 symbols drawn by library.py"
+      "change": "selected symbols, library name; fuse, regulator and NOISE2 symbols drawn by library.py",
+      "jack_symbol": {
+        "repository": "central",
+        "from": "catalog/symbols/PJ301CM.kicad_sym",
+        "source_sha256": "d4b58b979c27fb46516cf642e64c9895b140e1aa42c5e3742135ed145b174ac7"
+      }
     },
     "tzdm-noise.pretty/C_0603_1608Metric.kicad_mod": {
       "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
@@ -45,11 +54,11 @@
       "source_sha256": "31e89293955a79d2f8daed87bd4b6e3bc1f880f8b85807124df7347990efe405",
       "change": "library name only"
     },
-    "tzdm-noise.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
-      "sha256": "557dc7c56c96fbfb6c61e9d7a196f5ec3bf71e53c938b82bb3298c0f157e6351",
-      "repository": "ao",
-      "from": "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
-      "source_sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3",
+    "tzdm-noise.pretty/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod": {
+      "sha256": "26e6f2b997a686261fe5099076452e7c5e8d537b65c8c9695187389adc42a295",
+      "repository": "central",
+      "from": "catalog/footprints/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod",
+      "source_sha256": "54e98d358efac0b91c049ef4975e6bb1cbdffc0bea6418643366aabb75af535e",
       "change": "library name only"
     },
     "tzdm-noise.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod": {
@@ -185,8 +194,8 @@
       "step": "kicad-packages3D 10.0.9 Package_SO.3dshapes/TSSOP-14_4.4x5mm_P0.65mm.step",
       "step_sha256": "19b9b2166b135541d1becff84430790f016da306c8a8b90f925b2e66d0bbaee5"
     },
-    "tzdm-noise.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
-      "sha256": "efa0553ed190ae68a7569a9b7a22410fc3c1272a6b01404acc505b47a265ae58",
+    "tzdm-noise.3dshapes/Jack_3.5mm_HOAUC_PJ301CM.wrl": {
+      "sha256": "26935de19994d58f57361da730d63f3c06b89a3eae6d1a6f6bc819f002c9a78a",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-noise.pretty/DIP-8_Socket_CONNFLY_DS1001_W7.62mm.kicad_mod": {

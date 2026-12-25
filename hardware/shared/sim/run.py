@@ -113,7 +113,7 @@ def deck(library: Path, control: str, rail=12.0, source=('0', '0'), loads=None, 
              '.options method=gear abstol=1e-10']
     for ref, p in placed.items():
         kind = p['MPN']
-        if kind == 'WQP518MA':
+        if kind == 'HYCW-PJ301CM-146B':
             ohm, farad = (loads or {}).get(ref, (100e3, 0))
             lines.append(f'RL{ref} {at(ref, "T")} 0 {ohm:g}')
             if farad:
