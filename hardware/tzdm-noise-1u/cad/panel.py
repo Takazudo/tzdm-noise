@@ -10,4 +10,4 @@ Y = {r: y for r, (_, y, _) in L.JACKS.items()}
 PANEL = A.Panel(
     'noise', L.PANEL_W, L.PANEL_H,
     [A.Part(r, 'out', x, y, NAMES[r], L.JACK_BORE_D, dy=5.6 if y > MID else -5.6) for r, (x, y, _) in L.JACKS.items()],      # names outside the rows
-    [[(33.5, MID), (LANE, MID)], ['J1', (LANE, Y['J1']), (LANE, Y['J4']), 'J4'], [(LANE, Y['J2']), 'J2'], [(LANE, Y['J3']), 'J3']])
+    [[(33.5, MID), (LANE, MID)], ['J1', (LANE, Y['J1']), (LANE, Y['J4']), 'J4'], [(LANE, Y['J2']), 'J2'], [(LANE, Y['J3']), 'J3']], foot_line=True)
