@@ -73,8 +73,8 @@ The header drawing shows the key slot in the middle of one long side but does no
 | Design rules with schematic parity | 0 violations, 0 unconnected |
 | Copper traced without net names | Each of the 28 nets is one separate piece, and every open pin is alone |
 | Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
-| Sleeve pad to the next jack body | 0.505 mm, 0.255 mm left after tolerances |
-| Sleeve pad of J1 to the board edge | 0.325 mm, and 0.30 mm is needed |
+| Sleeve pad to the next jack body | 1.10 mm, 0.85 mm left after tolerances |
+| Sleeve pad of J1 to the board edge | 0.62 mm, and 0.30 mm is needed |
 | Shroud of the header to the board side | 0.33 mm, 0.155 mm left after tolerances |
 | Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
 | Bodies, terminals, chip and cable | No collision, also with the same module next door |
@@ -99,7 +99,7 @@ Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/r
 
 | Hold | Settled by |
 | --- | --- |
-| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Jack holes | Try one real jack in the holes |
 | Stiffness: only the jacks hold the board. It hangs 54.4 mm below the last jack, and the header is 49.9 mm from the last jack axis | Plug and unplug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
 | Size of the NOISE2 chip in its socket | Measure a real chip |

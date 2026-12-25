@@ -24,6 +24,6 @@ bash hardware/tzdm-noise-1u/test/check.sh     # KiCad 10.0.9
 bash hardware/tzdm-noise-1u/test/offline.sh   # Python only
 ```
 
-Never edit the generated files by hand. The Gerbers, parts list and placement file are for review, not for ordering: the jack drills are held until jacks are measured. See [shared hardware](../shared/README.md) for the tools and the hold.
+Never edit the generated files by hand. The Gerbers, parts list and placement file are for review, not for ordering: no real jack has been tried in the holes. See [shared hardware](../shared/README.md) for the tools and the hold.
 
 NOISE2 (`U1`) is in the parts list but not in the placement file: push it into its socket `XU1` last. The socket is in both.

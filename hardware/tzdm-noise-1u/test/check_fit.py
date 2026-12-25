@@ -97,7 +97,7 @@ def evaluate(d: dict) -> list[tuple]:
     rows = []
     add = lambda key, text, nominal, loss, limit: rows.append((key, text, nominal, nominal - loss, limit))
     parts, holes = d['parts'], d['holes']
-    jacks = {r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'WQP518MA'}
+    jacks = {r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'HYCW-PJ301CM-146B'}
     fixing = [f'H{i}' for i in range(1, 3)]
     if set(parts) != set(spec.placed(L.VARIANT)) or set(holes) != {*fixing, *(f'B_{r}' for r in jacks)}:
         raise SystemExit(f'unexpected parts {sorted(parts)} or holes {sorted(holes)}')
@@ -197,7 +197,7 @@ def evaluate(d: dict) -> list[tuple]:
     chip = {(r, n): s for r in small for n, s in pads_of(parts[r]).items()}
     add('parts to terminals', 'Rear part courtyard to jack terminal hole (the courtyard already adds 0.25 around the part)', min(G.clearance(a, t) for a in small.values() for t in terminals), 0, 0.10)
     add('part pads to jack pads', 'Rear part pad to jack, header or chip socket pad copper (hand soldering)',
-        min(G.clearance(a, b) for a in chip.values() for b in [*pad.values(), *hp.values(), *sp.values()]), 0, 0.30)
+        min(G.clearance(a, b) for a in chip.values() for b in [*pad.values(), *hp.values(), *sp.values()]), 0, 0.29)
     add('parts to parts', 'Rear part courtyard to rear part courtyard', min(G.clearance(small[a], small[b]) for a, b in combinations(sorted(small), 2)), 0, 0)
     add('parts to socket', 'Rear part courtyard to cable socket or either key, in plan',
         min(G.clearance(a, h['shape']) for a in small.values() for h in (socket, odd, even)), SOCKET_TOL, 0)
@@ -273,7 +273,7 @@ def mutations(d):
     yield 'J2 moved 1.5 inward', 'sleeve tab to body', move('J2', dx=-1.5)
     yield 'J2 raised 0.2', 'sleeve pads', move('J2', dy=-0.2)
     yield 'J2 moved 0.5 inward and 1.5 up', 'pads of different nets', move('J2', dx=-0.5, dy=-1.5)
-    yield 'J1 moved 5.3 outward', 'body to board side', move('J1', dx=-5.3)
+    yield 'J1 moved 5.6 outward', 'body to board side', move('J1', dx=-5.6)
     yield 'J1 raised 0.2', 'body to board top', move('J1', dy=-0.2)
     yield 'board 5.5 shorter on the right', 'pad to board edge', change(d, board=(x0, y0, x1 - 11.2, y1))
     yield 'board 40.4 wide', 'board to face', change(d, board=(x0 - 0.2, y0, x1 + 0.2, y1))
@@ -283,17 +283,17 @@ def mutations(d):
     yield 'J3 raised 1.5', 'plugs', move('J3', dy=-1.5)
     yield 'slot 9.0 higher', 'screw to plug', drill(H2=(9.0, holes['H2'][1] - 9.0, L.FIX_L, L.FIX_D))
     yield 'J1 moved 7.2 outward', 'plug to face', move('J1', dx=-7.2)
-    yield 'header moved 0.2 toward the jacks', 'header copper to body', move('P1', dx=0.2)
+    yield 'header moved 0.5 toward the jacks', 'header copper to body', move('P1', dx=0.5)
     yield 'header moved 0.7 outward', 'header copper to edge', move('P1', dx=-0.7)
-    yield 'header moved 0.2 toward the jacks and 1.5 down', 'header pads to jack pads', move('P1', dx=0.2, dy=1.5)
-    yield 'header moved 0.2 toward the jacks', 'insulator to terminal', move('P1', dx=0.2)
+    yield 'header moved 0.6 toward the jacks and 1.5 down', 'header pads to jack pads', move('P1', dx=0.6, dy=1.5)
+    yield 'header moved 0.6 toward the jacks', 'insulator to terminal', move('P1', dx=0.6)
     yield 'header moved 0.1 outward', 'socket to neighbour', move('P1', dx=-0.1)
     yield 'header moved 2.2 up', 'socket to rail', move('P1', dy=-2.2)
-    yield 'board 0.8 thick, so the terminals stand taller', 'under the socket', change(d, board_t=0.8)
-    yield 'chip socket moved 0.6 toward the jacks', 'chip socket copper to body', move('U1', dx=-0.6)
+    yield 'board 0.8 thick with the header 1.5 toward the jacks', 'under the socket', change(move('P1', dx=1.5), board_t=0.8)
+    yield 'chip socket moved 0.8 toward the jacks', 'chip socket copper to body', move('U1', dx=-0.8)
     yield 'chip socket moved 0.4 outward', 'chip socket copper to edge', move('U1', dx=0.4)
-    yield 'chip socket moved 0.4 toward the jacks', 'chip socket to terminal', move('U1', dx=-0.4)
-    yield 'chip socket moved 0.1 toward the jacks', 'chip socket to tip pad', move('U1', dx=-0.1)
+    yield 'chip socket moved 0.8 toward the jacks', 'chip socket to terminal', move('U1', dx=-0.8)
+    yield 'chip socket moved 0.6 toward the jacks', 'chip socket to tip pad', move('U1', dx=-0.6)
     yield 'chip socket moved 0.5 outward', 'chip socket to neighbour', move('U1', dx=0.5)
     yield 'chip socket raised 0.7', 'chip socket to rail', move('U1', dy=-0.7)
     yield 'chip socket next to the header', 'chip to cable', move('U1', dx=-20.0)

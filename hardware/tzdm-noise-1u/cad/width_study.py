@@ -9,7 +9,7 @@ their pads stay clear of the jack bodies. Three tests per width:
   copper   front only: pad copper and jack bodies with the clearances listed in FRONT
   drawn    front and rear as built: also the cable socket, the body of the chip socket and room to solder the tip pads
   packed   no clearance at all: header and socket on both sides of the jacks, or one above the other in one strip.
-           More generous than any buildable board of this pattern
+           More generous than any buildable board of this pattern: 7HP passes this test alone, with 0.06 mm to spare
 
 The packed test covers this jack pattern only. It does not prove that no other arrangement exists.
 """
@@ -65,7 +65,7 @@ def main() -> int:
     ok = spare_height < header
     for hp, face in FACES.items():
         spare = {'copper': face - copper, 'drawn': face - plain, 'packed': face - tight, 'shrouded': face - shrouded}
-        want = {'copper': hp >= 8, 'drawn': hp >= 8, 'packed': hp >= 8, 'shrouded': hp >= 9}
+        want = {'copper': hp >= 8, 'drawn': hp >= 8, 'packed': hp >= 7, 'shrouded': hp >= 9}
         good = all((spare[k] >= -EPS) == want[k] for k in want)
         ok &= good
         print(f'{"PASS" if good else "FAIL"} {hp}HP ({face:.2f}) {"fits" if want["drawn"] else "does not fit"}'

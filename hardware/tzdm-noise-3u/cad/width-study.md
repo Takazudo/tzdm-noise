@@ -18,6 +18,6 @@ The jacks, the NOISE2 socket and the power header stand one below the other. The
 
 At 3HP the parts of the chip output and the power entry stand beside the socket and the header. The board routes on two layers with 0 violations and 0 unconnected items, so 4HP is not needed.
 
-Height: the jack pitch is 13.90 instead of the tightest 13.68. It leaves 0.505 between a sleeve pad and the next jack body, and 0.25 is needed. A larger pitch would push the regulator row into the header.
+Height: the jack pitch is 13.90 instead of the tightest 13.68. It leaves 1.100 between a sleeve pad and the next jack body, and 0.25 is needed. A larger pitch would push the regulator row into the header.
 
 The 14.90 panel is a project choice, because Doepfer's table has no 3HP row. 2HP (9.80) and 4HP (20.00) are Doepfer's values.

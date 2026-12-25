@@ -9,7 +9,7 @@ from __future__ import annotations
 from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-noise'
-JACK_FP = 'Jack_3.5mm_QingPu_WQP518MA'
+JACK_FP = 'Jack_3.5mm_HOAUC_PJ301CM'
 PLAIN_FP, SHROUDED_FP = 'PinHeader_2x05_P2.54mm_Vertical', 'IDC-Header_2x05_XUNPU_Vertical'
 SOCKET_FP = 'DIP-8_Socket_CONNFLY_DS1001_W7.62mm'
 HEADER_FPS = (PLAIN_FP, SHROUDED_FP)
@@ -20,7 +20,7 @@ JACKS = {'J1': 'WHITE', 'J2': 'PINK', 'J3': 'BLUE', 'J4': 'BROWN'}
 
 # kind: (symbol, prefix, value, footprint, MPN, manufacturer, LCSC code; empty = none)
 LINES = {
-    'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'J', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     'noise': ('NOISE2', 'U', 'NOISE2', SOCKET_FP, 'NOISE2', 'Electric Druid', ''),
     'opamp': ('OPA4197IPWR', 'U', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
     'regulator': ('UA78L05ACDR', 'U', 'UA78L05ACDR', 'SOIC-8_3.9x4.9mm_P1.27mm', 'UA78L05ACDR', 'Texas Instruments', 'C87360'),

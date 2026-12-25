@@ -65,7 +65,7 @@ The header has no shroud. A plug that sits one row off can short or reverse a su
 
 | Key direction | Result |
 | --- | --- |
-| Toward the jacks (recommended) | The socket ends 0.17 mm inside the module's own space, 0.02 mm with its tolerance. The key stays 1.39 mm beside the jack terminals and 0.60 mm above their height, 0.29 mm worst case. |
+| Toward the jacks (recommended) | The socket ends 0.17 mm inside the module's own space, 0.02 mm with its tolerance. The key stays 1.40 mm beside the jack terminals and ends above their height. |
 | Away from the jacks | The key reaches 0.83 mm into the space of the module at the left. Avoid it. |
 
 The key side depends on how the cable was crimped, so check it before you build one in. If the jacks also sit fully to the left in their bores, the socket can reach 0.41 mm past the slot.
@@ -74,12 +74,12 @@ The key side depends on how the cable was crimped, so check it before you build 
 
 | Width | Drawn clearances | No clearance at all | With a shrouded header |
 | --- | --- | --- | --- |
-| 6HP | 10.27 mm short | 5.75 mm short | 14.03 mm short |
-| 7HP | 5.05 mm short | 0.53 mm short | 8.81 mm short |
-| **8HP** | **0.03 mm spare** | 4.55 mm spare | 3.73 mm short |
-| 9HP | 5.12 mm spare | 9.63 mm spare | 1.35 mm spare |
+| 6HP | 9.48 mm short | 5.16 mm short | 13.06 mm short |
+| 7HP | 4.26 mm short | 0.06 mm spare | 7.84 mm short |
+| **8HP** | **0.82 mm spare** | 5.14 mm spare | 2.76 mm short |
+| 9HP | 5.90 mm spare | 10.22 mm spare | 2.32 mm spare |
 
-The drawn row includes the cable socket and room to solder the jack terminals. A shroud cannot stand over those terminals, so it needs its full 8.9 mm. The study covers this jack pattern only.
+The drawn row includes the cable socket and room to solder the jack terminals. A shroud cannot stand over those terminals, so it needs its full 8.9 mm. No clearance at all is not buildable. The study covers this jack pattern only.
 
 ## Digital checks pass
 
@@ -88,10 +88,10 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 | Clearance | Nominal, mm | Worst, mm |
 | --- | --- | --- |
 | Jack body to jack body | 1.00 | 0.70 |
-| Header solder pad to jack body, front | 0.25 | 0.10 |
-| Header insulator to jack terminal hole, rear | 0.235 | 0.085 |
-| Chip socket pad to jack body, front | 0.67 | 0.52 |
-| Chip socket body to jack solder pad, rear | 0.215 | 0.065 |
+| Header solder pad to jack body, front | 0.55 | 0.40 |
+| Header insulator to jack terminal hole, rear | 0.67 | 0.52 |
+| Chip socket pad to jack body, front | 0.97 | 0.82 |
+| Chip socket body to jack solder pad, rear | 0.70 | 0.55 |
 | Chip socket to cable socket | 22.77 | 22.47 |
 | Socket face above the parts around the chip, in height | 2.80 | 2.65 |
 | Jack body to board edge, top and bottom | 0.25 | 0.00 |
@@ -104,7 +104,7 @@ All 49 limited fit checks also reject a deliberately faulty design. The full tab
 
 ## Before you build
 
-- **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
+- **Jack holes come from the maker's drawing.** No real jack has been tried in them.
 - **Trial sizes:** nut, plug, screw head, cable bend and NOISE2 body sizes have no supplier source.
 - **Centre the jacks** before you tighten the nuts. Pushed fully to one side, a jack body or the board can touch a rail lip or pass the panel edge.
 - **Assembly:** [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). The panel comes last, on boards with soldered jacks: [steps](/docs/project/how-to-use/).

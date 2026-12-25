@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Project symbol, footprint and 3D model library.
 
-    python3 library.py --ao PATH --osc PATH           # rebuild from checkouts of the two source repositories
+    python3 library.py --ao PATH --osc PATH --central PATH           # rebuild from checkouts of the source repositories
     python3 library.py --check                        # offline: committed files match the receipt and the generated files
-    python3 library.py --check --ao PATH --osc PATH   # also rebuild from the checkouts and compare
+    python3 library.py --check --ao PATH --osc PATH --central PATH   # also rebuild from the checkouts and compare
 
 Most symbols, footprints and package models are copies from tzdm-ao and tzdm-osc with only the library name changed: pads
-and drills are untouched. The symbols of the fuse, the regulator and NOISE2 and the footprint of its socket are drawn
+and drills are untouched. The jack comes from
+tzdm-central. The symbols of the fuse, the regulator and NOISE2 and the footprint of its socket are drawn
 here, and the jack model comes from model_geometry.py.
 """
 from __future__ import annotations
@@ -26,12 +27,14 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'ao': ('https://github.com/Takazudo/tzdm-ao', 'ba6106f16a77505a587bb8daa672a2745f8407d5'),
-           'osc': ('https://github.com/Takazudo/tzdm-osc', '3aed1b98d102378028766a1818359b335164da22')}
+           'osc': ('https://github.com/Takazudo/tzdm-osc', '3aed1b98d102378028766a1818359b335164da22'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '70f7b1be24107650977f50a60f91b6d41b603843')}
 LIB = {repo: f'hardware/shared/lib/tzdm-{repo}' for repo in SOURCES}
 SYM = f'{spec.LIB}.kicad_sym'
 WRL = f'{spec.LIB}.3dshapes/{spec.JACK_FP}.wrl'
 RECEIPT = 'library-receipts.json'
-SYMBOLS = ('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')
+JACK_SYMBOL, JACK_MASTER = 'catalog/symbols/PJ301CM.kicad_sym', f'catalog/footprints/{spec.JACK_FP}.kicad_mod'      # in tzdm-central
+SYMBOLS = ('OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')
 SOCKET = f'{spec.LIB}.pretty/{spec.SOCKET_FP}.kicad_mod'
 FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - {spec.SOCKET_FP})
 WRLS = {'IC_TSSOP-14_4.4x5.0': 'ao', 'IC_SOIC-8_3.9x4.9': 'osc', spec.SHROUDED_FP: 'osc'}
@@ -132,13 +135,16 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
     # file here: (repository, path there)
     sources = {SYM: ('ao', f'{LIB["ao"]}.kicad_sym')}
     sources |= {f'{spec.LIB}.pretty/{f}.kicad_mod': (at(f), f'{LIB[at(f)]}.pretty/{f}.kicad_mod') for f in FOOTPRINTS}
+    sources[f'{spec.LIB}.pretty/{spec.JACK_FP}.kicad_mod'] = ('central', JACK_MASTER)
     sources |= {f'{spec.LIB}.3dshapes/{f}.wrl': (r, f'{LIB[r]}.3dshapes/{f}.wrl') for f, r in WRLS.items()}
     meshes = {'ao': 'hardware/shared/models/kicad-packages', 'osc': 'hardware/shared/lib/packages'}
     sources |= {f'packages/{f}.glb': (at(f), f'{meshes[at(f)]}/{f}.glb') for f in MESHES}
     raw = {k: show(*v) for k, v in sources.items()}
     out = {k: v.replace(f'tzdm-{sources[k][0]}'.encode(), spec.LIB.encode()) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
     text = raw[SYM].decode()
-    symbols = [block(text, f'(symbol "{name}"').replace('tzdm-ao', spec.LIB) for name in SYMBOLS] + [POLYFUSE, REGULATOR, NOISE2]
+    symbols = [block(text, f'(symbol "{name}"').replace('tzdm-ao', spec.LIB) for name in SYMBOLS]
+    jack = show('central', JACK_SYMBOL)
+    symbols += [block(jack.decode(), '(symbol "PJ301CM"').replace('tzdm-central', spec.LIB), POLYFUSE, REGULATOR, NOISE2]
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_noise_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
     out |= {WRL: wrl(), SOCKET: socket_footprint()}
@@ -158,6 +164,8 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
             m = manifest[Path(k).stem]
             entry |= {'fidelity': f'family: {m["note"]}; display only, not proven for the fitted part', 'licence': MESH_LICENCE,
                       'step': f'kicad-packages3D 10.0.9 {m["step"]}', 'step_sha256': m['step_sha256']}
+        if k == SYM:
+            entry['jack_symbol'] = {'repository': 'central', 'from': JACK_SYMBOL, 'source_sha256': sha(jack)}
         receipt['files'][k] = entry
     return out | {RECEIPT: (json.dumps(receipt, indent=2) + '\n').encode()}
 
@@ -180,18 +188,19 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--ao', type=Path)
     ap.add_argument('--osc', type=Path)
+    ap.add_argument('--central', type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    paths = {'ao': a.ao, 'osc': a.osc}
+    paths = {'ao': a.ao, 'osc': a.osc, 'central': a.central}
     if not a.check and not all(paths.values()):
-        ap.error('--ao PATH and --osc PATH are required to rebuild')
+        ap.error('--ao PATH, --osc PATH and --central PATH are required to rebuild')
     files = build(paths) if all(paths.values()) else {}
     if a.check:
         problems = check() + [f'{k}: differs from a rebuild' for k, v in files.items() if (LIBDIR / k).read_bytes() != v]
         for p in problems:
             print('FAIL', p)
         if not problems:
-            print('PASS library matches its receipt' + (' and a rebuild from both sources' if files else ''))
+            print('PASS library matches its receipt' + (' and a rebuild from its sources' if files else ''))
         return 1 if problems else 0
     for k, v in files.items():
         (LIBDIR / k).parent.mkdir(parents=True, exist_ok=True)

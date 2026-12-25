@@ -5,22 +5,22 @@
   "variants": [
     {
       "id": "tzdm-noise-1u",
-      "sha256": "f2d5e515a860eeea529e445410b64abd97b45c79afe3274326bc2c84eec88754",
-      "bytes": 2030184,
+      "sha256": "333c3f7cde52d8cb0340d9c5432d18b331cbc33645f8a31d4f57f903f5425eb0",
+      "bytes": 2030616,
       "sources": {
-        "hardware/tzdm-noise-1u/cad/tzdm-noise-1u.kicad_pcb": "e8c668b979e030e6185899a15f350745dec23be42b2b4592ad35e566c0ffd2b0",
+        "hardware/tzdm-noise-1u/cad/tzdm-noise-1u.kicad_pcb": "56fa57372638db402bddeb36463ae33e02649e79cea312c853c9f9f83474c3d1",
         "hardware/tzdm-noise-1u/cad/tzdm-noise-1u-panel.kicad_pcb": "4045fa37da5bd4d66b292c7e58b5e3d891d0d2dd2a371db861f7a58070cf5d3a",
-        "hardware/shared/gen/model_geometry.py": "31292adc71bf42c9cc4c26745d5c0a7d84384e27335e09a3577fea31b5d32a31"
+        "hardware/shared/gen/model_geometry.py": "e0770360a664b6b0090751f057a3b3df172fe03f0c97c55e1d8a4b00e3eb5018"
       }
     },
     {
       "id": "tzdm-noise-3u",
-      "sha256": "325976433aa4369083767def395f0534d92425d3e74cad6204627f1eb0198377",
-      "bytes": 2024728,
+      "sha256": "cc71b35f4b0e9260f1881c2643327a20fc3da7a1c4afc3a12ce0fbd407cbcbd3",
+      "bytes": 2019040,
       "sources": {
-        "hardware/tzdm-noise-3u/cad/tzdm-noise-3u.kicad_pcb": "062e2f0d059fa47634b3d153b326157c6830b265d2cc275306c1767c9f8c3d02",
+        "hardware/tzdm-noise-3u/cad/tzdm-noise-3u.kicad_pcb": "f90197933713c61f452dcbf640c6f17831ad7802757150248f51fb6425ecedf3",
         "hardware/tzdm-noise-3u/cad/tzdm-noise-3u-panel.kicad_pcb": "af497045da701778eaccbcdc2711cee43b203b9e0e3b70ae32640af881eef577",
-        "hardware/shared/gen/model_geometry.py": "31292adc71bf42c9cc4c26745d5c0a7d84384e27335e09a3577fea31b5d32a31"
+        "hardware/shared/gen/model_geometry.py": "e0770360a664b6b0090751f057a3b3df172fe03f0c97c55e1d8a4b00e3eb5018"
       }
     }
   ]

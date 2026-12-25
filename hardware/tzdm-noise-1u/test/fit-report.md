@@ -7,7 +7,7 @@ Board 40.00 x 21.60 x 1.6. Panel 40.30 x 39.65. Tallest rear surface-mount part:
 | Depth behind the panel | Nominal | Worst |
 | --- | --- | --- |
 | Rear surface-mount parts | 14.0 | 14.3 |
-| Jack terminals | 13.5 | 13.8 |
+| Jack terminals | 13.3 | 13.6 |
 | NOISE2 in its socket (trial chip height) | 21.6 | 22.1 |
 | Header pins, no cable | 20.1 | 20.6 |
 | Cable socket and strain relief | 29.8 | 31.0 |
@@ -30,15 +30,15 @@ Board 40.00 x 21.60 x 1.6. Panel 40.30 x 39.65. Tallest rear surface-mount part:
 | Play of an M3 screw in both slots on a threaded strip, holes every 5.08 | 2.505 | 2.505 | 0.00 |
 | Panel bore to jack axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the thread in its bore | 0.500 | 0.375 | 0.00 |
-| Step of the jack beyond the edge of its hole, at the corners | 1.500 | 0.800 | 0.50 |
+| Step of the jack beyond the edge of its hole, at the corners | 1.521 | 0.821 | 0.50 |
 | Jack body to jack body | 1.000 | 0.700 | 0.00 |
-| Sleeve pad copper to another jack body | 0.305 | 0.155 | 0.00 |
-| Sleeve tab to another jack body | 1.700 | 1.400 | 0.00 |
-| Sleeve pad to sleeve pad of another jack (both GND) | 0.170 | 0.170 | 0.15 |
-| Closest pads of different jacks on different nets | 0.757 | 0.757 | 0.15 |
-| Jack body to board edge, sides | 5.390 | 5.140 | 0.00 |
+| Sleeve pad copper to another jack body | 0.300 | 0.150 | 0.00 |
+| Sleeve tab to another jack body | 1.000 | 0.700 | 0.00 |
+| Sleeve pad to sleeve pad of another jack (both GND) | 0.200 | 0.200 | 0.15 |
+| Closest pads of different jacks on different nets | 0.970 | 0.970 | 0.15 |
+| Jack body to board edge, sides | 5.690 | 5.440 | 0.00 |
 | Jack body to board edge, top and bottom | 0.250 | 0.000 | 0.00 |
-| Pad copper to board edge (JLCPCB minimum 0.20) | 3.685 | 3.585 | 0.20 |
+| Pad copper to board edge (JLCPCB minimum 0.20) | 3.750 | 3.650 | 0.20 |
 | Board to panel side edge, jacks centred (the 40.64 slot is 0.34 wider than the panel) | 0.150 | -0.050 | -0.10 |
 | Same, jacks pushed fully sideways, reported only | 0.150 | -0.675 | none |
 | Board to rail lip, jacks centred | 0.450 | 0.250 | 0.00 |
@@ -51,27 +51,27 @@ Board 40.00 x 21.60 x 1.6. Panel 40.30 x 39.65. Tallest rear surface-mount part:
 | Plug (dia 8) inside the panel side edge | 7.540 | 6.840 | 0.00 |
 | Plug to plug (dia 10), reported only | 0.000 | -0.600 | none |
 | Screw head to plug (dia 10), reported only | 5.258 | 4.658 | none |
-| Header pad copper to jack body, front | 0.250 | 0.100 | 0.10 |
+| Header pad copper to jack body, front | 0.550 | 0.400 | 0.10 |
 | Header pad copper to board edge (JLCPCB minimum 0.20) | 0.900 | 0.800 | 0.20 |
-| Header pad to jack pad copper | 0.471 | 0.471 | 0.20 |
-| Header insulator to jack terminal hole, rear | 0.235 | 0.085 | 0.00 |
+| Header pad to jack pad copper | 0.925 | 0.925 | 0.20 |
+| Header insulator to jack terminal hole, rear | 0.670 | 0.520 | 0.00 |
 | Cable socket to the left module's space, jacks centred | 0.170 | 0.020 | 0.00 |
 | Same, jacks pushed fully sideways, reported only | 0.170 | -0.605 | none |
 | Cable key turned away from the jacks, to the left module's space, reported only | -0.830 | -0.980 | none |
-| Cable key toward the jacks, to the J1 and J3 tip terminals in plan, reported only | 1.385 | 1.235 | none |
+| Cable key toward the jacks, to the J1 and J3 tip terminals in plan, reported only | 1.400 | 1.250 | none |
 | Cable socket to rail lip, jacks pushed fully up or down | 2.560 | 1.685 | 0.00 |
-| Jack terminal or part below the socket or either key, in height | 0.600 | 0.290 | 0.20 |
-| Chip socket pad copper to jack body, front | 0.670 | 0.520 | 0.10 |
+| Jack terminal or part below the socket or either key, in height | 2.500 | 2.190 | 0.20 |
+| Chip socket pad copper to jack body, front | 0.970 | 0.820 | 0.10 |
 | Chip socket pad copper to board edge (JLCPCB minimum 0.20) | 0.520 | 0.420 | 0.20 |
-| Chip socket body to jack terminal hole, rear | 0.565 | 0.415 | 0.10 |
-| Chip socket body to jack pad copper (room to solder) | 0.215 | 0.065 | 0.00 |
+| Chip socket body to jack terminal hole, rear | 1.000 | 0.850 | 0.10 |
+| Chip socket body to jack pad copper (room to solder) | 0.700 | 0.550 | 0.00 |
 | Chip socket body to the right module's space, jacks centred | 0.540 | 0.390 | 0.00 |
 | Same, jacks pushed fully sideways, reported only | 0.540 | -0.235 | none |
 | Chip socket body to rail lip, jacks centred | 0.755 | 0.505 | 0.00 |
 | Chip or its socket to the cable socket or either key, in plan | 22.770 | 22.470 | 5.00 |
-| Socket face above every part within 5 of the chip, in height (room to pull it) | 2.800 | 2.650 | 1.00 |
-| Rear part courtyard to jack terminal hole (the courtyard already adds 0.25 around the part) | 0.255 | 0.255 | 0.10 |
-| Rear part pad to jack, header or chip socket pad copper (hand soldering) | 0.335 | 0.335 | 0.30 |
+| Socket face above every part within 5 of the chip, in height (room to pull it) | 2.900 | 2.750 | 1.00 |
+| Rear part courtyard to jack terminal hole (the courtyard already adds 0.25 around the part) | 0.265 | 0.265 | 0.10 |
+| Rear part pad to jack, header or chip socket pad copper (hand soldering) | 0.295 | 0.295 | 0.29 |
 | Rear part courtyard to rear part courtyard | 0.000 | 0.000 | 0.00 |
 | Rear part courtyard to cable socket or either key, in plan | 0.380 | 0.230 | 0.00 |
 | Rear part courtyard to chip socket body, in plan | 0.510 | 0.360 | 0.00 |
@@ -79,9 +79,9 @@ Board 40.00 x 21.60 x 1.6. Panel 40.30 x 39.65. Tallest rear surface-mount part:
 | Bodies of different parts that overlap (count) | 0.000 | 0.000 | 0.00 |
 | Margin to 3.0 between a 100 nF pad and its supply pin | 0.254 | 0.254 | 0.00 |
 | BLUE and BROWN summing-node pad to pin 3 or 7 of NOISE2 | 14.872 | 14.872 | 5.00 |
-| Margin to 4.0 between a 1 k output pad and its jack tip pad | 0.738 | 0.738 | 0.00 |
+| Margin to 4.0 between a 1 k output pad and its jack tip pad | 0.989 | 0.989 | 0.00 |
 | Thread left in front of the trial nut, 1.5 mm aluminium panel | 0.700 | 0.350 | 0.30 |
-| Terminal length past the board rear | 1.900 | 1.590 | 0.50 |
+| Terminal length past the board rear | 1.700 | 1.390 | 0.50 |
 
 Offsets, size errors and counts are shown as negative numbers.
 

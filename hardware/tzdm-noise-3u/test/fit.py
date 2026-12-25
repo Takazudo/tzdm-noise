@@ -106,8 +106,8 @@ def read() -> dict:
     thickness = lambda t: float(child(child(t, 'general'), 'thickness')[1])
     holes, parts = _parts(panel), _parts(board)
     return dict(card=_rect(board), face=_rect(panel), card_t=thickness(board), panel_t=thickness(panel), tracks=_tracks(board),
-                parts={r: p for r, p in parts.items() if p['mpn'] != 'WQP518MA'},
-                jacks={r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'WQP518MA'},
+                parts={r: p for r, p in parts.items() if p['mpn'] != 'HYCW-PJ301CM-146B'},
+                jacks={r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'HYCW-PJ301CM-146B'},
                 bores={p['value']: (p['x'], p['y'], p['drill'][0]) for r, p in holes.items() if r.startswith('B')},
                 fix={r: (round(p['x'], 3), round(p['y'], 3), *p['slot'][0]) for r, p in holes.items() if r.startswith('H')})
 
@@ -122,7 +122,7 @@ def inside(shape, rect) -> float:
 
 def solids(d: dict) -> list[dict]:
     """Every body, terminal and cable envelope of the module in board coordinates."""
-    jacks = [dict(ref=r, x=x, y=y, rot=rot, rear=False, mpn='WQP518MA', footprint=spec.JACK_FP) for r, (x, y, rot) in d['jacks'].items()]
+    jacks = [dict(ref=r, x=x, y=y, rot=rot, rear=False, mpn='HYCW-PJ301CM-146B', footprint=spec.JACK_FP) for r, (x, y, rot) in d['jacks'].items()]
     return [f for p in [*jacks, *d['parts'].values()] for f in G.placed_features(p, d['card_t'], d['panel_t'])]
 
 
@@ -308,11 +308,11 @@ def _slot(d, ref, dx=0.0, dy=0.0):
 
 
 MUTATIONS = {
-    'two jacks too close': ('next jack pad copper', lambda d: _move(d, 'J2', dy=-0.3)),
+    'two jacks too close': ('next jack pad copper', lambda d: _move(d, 'J2', dy=-1.2)),
     'overlapping jacks': ('next jack body', lambda d: _move(d, 'J2', dy=-3.5)),
     'a jack turned around': ('next jack terminal hole', lambda d: d['jacks'].update(J3=(*d['jacks']['J3'][:2], 180.0))),
     'a column moved sideways': ('jack body inside the panel sides', lambda d: [_move(d, r, dx=-2.8) for r in d['jacks']]),
-    'a column moved up': ('pad copper to the card edge', lambda d: [_move(d, r, dy=-0.1) for r in d['jacks']]),
+    'a column moved up': ('pad copper to the card edge', lambda d: [_move(d, r, dy=-0.5) for r in d['jacks']]),
     'a card that is too tall': ('card height', lambda d: _set(d, 'card', y1=d['card'][4] + 0.2)),
     'a card that is too wide': ('card inside the 15.24 slot', lambda d: _set(d, 'card', x1=d['card'][3] + 0.3)),
     'a panel wider than 3HP': ('panel width', lambda d: _set(d, 'face', x1=15.3)),
